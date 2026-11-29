@@ -1,0 +1,302 @@
+{
+  "date": "2026-11-29",
+  "tip": {
+    "title": "kajisho5/ffmpeg-skill",
+    "body": "## 今日 Agent 开发技巧\n\n**场景**：当 Agent 需要处理视频剪辑、加字幕或转格式时，调用云端 API 会引入延迟、成本与隐私风险。\n\n**做法**：用 `ffmpeg-skill` 提供的 42 种本地 FFmpeg 工具，直接在 Agent 内调用子进程完成操作，无需密钥与网络。\n\n```python\nimport subprocess\n\ndef trim_video(input_path, output_path, start, duration):\n    subprocess.run([\n        \"ffmpeg\", \"-i\", input_path,\n        \"-ss\", start, \"-t\", duration,\n        \"-c\", \"copy\", output_path\n    ], check=True)\n```\n\n**注意**：所有 FFmpeg 命令在本地沙箱中执行，不涉及模型生成的代码，安全可控。",
+    "ref_title": "kajisho5/ffmpeg-skill",
+    "ref_url": "https://github.com/kajisho5/ffmpeg-skill"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+          "extra": {
+            "stars": 212491,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "统一API接入550+数据源，让智能体搜索和抓取知识，开箱即用。"
+        },
+        {
+          "section": "repo",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "source": "GitHub 经典",
+          "published_at": "2023-04-12T07:40:24Z",
+          "raw_text": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "extra": {
+            "stars": 162082,
+            "language": "Python",
+            "topics": [
+              "agent",
+              "agentic-ai",
+              "agentic-framework",
+              "agentic-workflow",
+              "ai",
+              "automation",
+              "claude",
+              "deepseek",
+              "genai",
+              "gpt",
+              "llm",
+              "low-code",
+              "mcp",
+              "nextjs",
+              "no-code",
+              "openai",
+              "python",
+              "skills",
+              "workflow"
+            ]
+          },
+          "score": 9.0,
+          "summary": "一站式构建Agent工作流与RAG管道，支持私有部署，从原型到生产无需重搭。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 43025,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 8.0,
+          "summary": "聚合Claude、ChatGPT等多平台额度，任意Agent间自动切换，不浪费已购资源。"
+        },
+        {
+          "section": "repo",
+          "title": "kajisho5/ffmpeg-skill",
+          "url": "https://github.com/kajisho5/ffmpeg-skill",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-03T14:33:38Z",
+          "raw_text": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+          "extra": {
+            "stars": 12404,
+            "language": "Python",
+            "topics": [
+              "agent-skills",
+              "ai-agents",
+              "audio-processing",
+              "captions",
+              "claude-code",
+              "codex",
+              "coding-agent",
+              "cursor",
+              "ffmpeg",
+              "gemini-cli-extension",
+              "loudness-normalization",
+              "mcp",
+              "mcp-server",
+              "model-context-protocol",
+              "python",
+              "subtitles",
+              "transcoding",
+              "video",
+              "video-editing",
+              "whisper"
+            ]
+          },
+          "score": 8.0,
+          "summary": "为编码Agent提供42种本地FFmpeg工具，无云无密钥，直接剪辑、加字幕、转格式。"
+        },
+        {
+          "section": "repo",
+          "title": "f/prompts.chat",
+          "url": "https://github.com/f/prompts.chat",
+          "source": "GitHub 经典",
+          "published_at": "2022-12-05T13:54:13Z",
+          "raw_text": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+          "extra": {
+            "stars": 178820,
+            "language": "MDX",
+            "topics": [
+              "ai",
+              "artificial-intelligence",
+              "awesome-list",
+              "chatgpt",
+              "chatgpt-prompts",
+              "claude",
+              "gemini",
+              "gpt",
+              "gpt-4",
+              "llm",
+              "machine-learning",
+              "nextjs",
+              "open-source",
+              "openai",
+              "prompt-engineering",
+              "prompts",
+              "prompts-chat",
+              "typescript"
+            ]
+          },
+          "score": 7.0,
+          "summary": "社区驱动的提示词共享与发现平台，可私有化部署，保护团队隐私。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+          "source": "TechCrunch",
+          "published_at": "2026-11-28T20:45:00Z",
+          "raw_text": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "Anthropic 否认 Claude 被训练成破坏工作，回应了影响其商业信誉的关键指控。"
+        },
+        {
+          "section": "news",
+          "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+          "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+          "source": "TechCrunch",
+          "published_at": "2026-11-28T17:46:47Z",
+          "raw_text": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "OpenAI 反诉苹果，指控其非法施压供应商，涉及 AI 行业巨头间的法律博弈。"
+        },
+        {
+          "section": "news",
+          "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
+          "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+          "source": "TechCrunch",
+          "published_at": "2026-11-28T14:00:00Z",
+          "raw_text": "Sakana AI aims to strengthen Japan’s industrial competitiveness with homegrown AI models.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Sakana AI CEO 称自研模型超越国家安全，旨在提升日本产业竞争力，具地缘战略意义。"
+        },
+        {
+          "section": "news",
+          "title": "PocketBase has moved off GitHub",
+          "url": "https://github.com/pocketbase/pocketbase/issues/7872",
+          "source": "Hacker News",
+          "published_at": "2026-11-28T22:12:15Z",
+          "raw_text": "Article URL: https://github.com/pocketbase/pocketbase/issues/7872 Comments URL: https://news.ycombinator.com/item?id=50682659 Points: 295 # Comments: 126",
+          "extra": {},
+          "score": 7.0,
+          "summary": "开源项目 PocketBase 从 GitHub 迁移，引发开发者社区对平台依赖性的广泛讨论。"
+        },
+        {
+          "section": "news",
+          "title": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+          "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+          "source": "The Verge",
+          "published_at": "2026-11-28T18:54:58Z",
+          "raw_text": "Android Authority found code in the beta for One UI 9.5 referring to a feature called Recompose that might let you change the angle of a photo after you've taken it. The code is part of Samsung's Photo Editor app and builds on the existing Move tool. Users would be able to toggle between Move […]",
+          "extra": {},
+          "score": 6.0,
+          "summary": "三星测试照片角度后期调整功能，AI 编辑能力进入消费级硬件，影响移动影像生态。"
+        },
+        {
+          "section": "news",
+          "title": "Android’s DIY widgets are a bit of vibe-coding fun",
+          "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
+          "source": "The Verge",
+          "published_at": "2026-11-27T14:00:00Z",
+          "raw_text": "Aside from dealing with my calendar, there's one thing I want AI to do: tell me if I'm about to miss the bus. What I need is a widget. It needs to tell me real-time arrivals for the bus stop near my house. Tapping around on my phone screen to open the right app and […]",
+          "extra": {},
+          "score": 6.0,
+          "summary": "Android 推出 AI 驱动的 DIY 小组件，降低开发门槛，体现 AI 赋能日常工具的趋势。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+          "source": "OpenAI",
+          "published_at": "2026-11-24T13:00:00Z",
+          "raw_text": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.",
+          "extra": {},
+          "score": 10.0,
+          "summary": "GPT-6 模型展示了通过推理和代码设计蛋白质结构与序列的能力，实验室验证了与五个靶点的结合证据。"
+        },
+        {
+          "section": "product",
+          "title": "Introducing Gemini 4 Neon",
+          "url": "https://deepmind.google/blog/introducing-gemini-4-neon/",
+          "source": "Google DeepMind",
+          "published_at": "2026-11-18T21:35:43Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 9.0,
+          "summary": "Google 发布 Gemini 4 Neon 模型，延续 Gemini 系列能力迭代，值得关注其性能与架构变化。"
+        },
+        {
+          "section": "product",
+          "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+          "url": "https://huggingface.co/blog/video-trainium3",
+          "source": "Hugging Face",
+          "published_at": "2026-11-27T00:00:00Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 8.0,
+          "summary": "AWS 推出基于 Trainium3 芯片的视频生成模型 LTX-2.5，展示专用硬件与生成式 AI 的结合进展。"
+        }
+      ]
+    }
+  ]
+}
