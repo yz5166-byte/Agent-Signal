@@ -1,0 +1,440 @@
+{
+  "date": "2026-11-30",
+  "tip": {
+    "title": "Agent调试神经网络时如何安全执行用户代码",
+    "body": "当Agent需要执行用户提供的代码（如调试、数据处理）时，直接调用`exec`/`eval`会带来注入风险。做法：用`subprocess`在隔离容器内运行，或使用白名单函数映射。例如用`subprocess.run([\"python\", \"-c\", code], capture_output=True, timeout=5)`，并限制`code`只能调用预定义的`safe_functions`字典中的函数。\n\n```python\nimport subprocess\n\ndef safe_exec(code: str, timeout=5):\n    allowed = {\"sum\": sum, \"len\": len}\n    # 实际应使用容器或沙箱，此处仅演示白名单\n    result = subprocess.run(\n        [\"python\", \"-c\", f\"from __main__ import safe_functions; {code}\"],\n        capture_output=True, timeout=timeout, text=True\n    )\n    return result.stdout\n```",
+    "ref_title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+    "ref_url": "https://arxiv.org/abs/2611.37936v1"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+          "url": "https://arxiv.org/abs/2611.37942v1",
+          "source": "arXiv",
+          "published_at": "2026-11-27T18:58:10Z",
+          "raw_text": "It is now common to post-train large language models with reinforcement learning with verifiable rewards (RLVR), but its heavy memory use, and hence high cost, is an important bottleneck for RLVR research and a major expense in training frontier models. We introduce PocketRL, a low-cost, memory-efficient RLVR code base that trains a 7B model on a single RTX 5090 and a 27B model on only four, without CPU offloading. PocketRL combines two ideas. First, we project each layer's gradient and optimizer state onto a small basis fitted to the layer's input activations by a QR factorisation, which we call ActGRA, and show that such a basis retains far more of the gradient than the random projections used in prior work. Second, we propose training on 16-bit weights with half an extra byte per weight that carries the rounding error, which prevents small updates from being lost. The same 16-bit weights are used for inference, which saves further memory. Together, these methods reduce memory use for training a 7B model by 84%. This enables us to train a competitive 7B model in less than 8 hours on a single RTX 5090 for just $4.71, less than 9% of the cost of training comparable models. PocketRL also reduces the cost of a 27B training step by more than 77% compared with similar code bases. We open-source our PocketRL code base.",
+          "extra": {
+            "authors": [
+              "Stephen Chung",
+              "Wenyu Du"
+            ],
+            "categories": [
+              "cs.LG",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2611.37942v1"
+          },
+          "score": 9.0,
+          "summary": "提出在单张RTX 5090上以极低成本完成7B模型RL训练，大幅降低RLVR研究门槛。"
+        },
+        {
+          "section": "paper",
+          "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+          "url": "https://arxiv.org/abs/2611.37957v1",
+          "source": "arXiv",
+          "published_at": "2026-11-27T18:59:57Z",
+          "raw_text": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate. Moreover, users often make requests through end-user harnesses, such as Hermes and OpenClaw, which change how models act. Therefore, a tool-use benchmark for such tasks must use realistic service interfaces, support multi-turn user interaction, assess instruction-based behavioral steering, and compare models across harnesses. Trustworthy evaluation also requires distinguishing agent failures from errors introduced by the infrastructure, harness integrations, user simulators, or verifiers. We present MultiVerse, a benchmark for cross-service delegation that simulates 35 real-world services with 809 tools in a self-contained sandbox. Its tasks include behavioral instructions and multi-turn settings that test whether agents seek missing information from a reticent user simulator. We compare nine proprietary and three open-weight models on the same tasks under one bare harness (a simple loop) and four end-user harnesses. The strongest model-harness pair achieves a mean success rate of 70.0%, compared with 52.4% with an open-weight model. Instruction-following weaknesses differ across constraints and models. Agents struggle to obtain user-held information: in the multi-turn setting, 29.5% of attempts end without the agent consulting the user for information needed to solve the task. No harness is consistently best. On average, end-user harnesses perform nearly identically to the bare harness, despite large gains and losses for particular model-harness-setting combinations. MultiVerse enables the community to reliably test agent improvements in the various aspects that matter in real-world tool use.",
+          "extra": {
+            "authors": [
+              "Sohee Yang",
+              "Selcuk Gun",
+              "Nora Kassner",
+              "Rafael Mosquera-Gómez",
+              "Minsuk Chang",
+              "Yennie Jun",
+              "Yuan Shangguan",
+              "Julie Liu",
+              "Idan Heimlich Shtacher",
+              "Michele Bevilacqua",
+              "Yang Song",
+              "Abhijit Rao",
+              "Sun Jae Lee",
+              "Eric Zhu",
+              "Chenmei Li",
+              "Palak Jain",
+              "Abhirut Gupta",
+              "Jifan Zhu",
+              "Shashi Narayan",
+              "Stephan Lee",
+              "Prateek Kolhar",
+              "Anirudha Rayasam",
+              "Xiaowei Li",
+              "Kurt Bollacker",
+              "Peter Mattson",
+              "Mor Geva",
+              "Max Bartolo",
+              "Sebastian Riedel"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2611.37957v1"
+          },
+          "score": 9.0,
+          "summary": "首个针对真实世界工具调用中不完整指令与约束的基准，考验Agent澄清与遵循能力。"
+        },
+        {
+          "section": "paper",
+          "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
+          "url": "https://arxiv.org/abs/2611.37941v1",
+          "source": "arXiv",
+          "published_at": "2026-11-27T18:58:09Z",
+          "raw_text": "Everyday manipulation requires both reasoning and dexterity. A robot must interpret vague instructions, distinguish targets from similar distractors, keep track of progress, and plan spatial arrangements, while also performing precise, coordinated actions. Vision-language model (VLM) agents handle the reasoning well, but they are too slow and coarse for real-time control, whereas visuomotor policies show the opposite strengths. We present COMPASS (COMpiled Potentials for Action Selection and Steering), which bridges agentic reasoning and dexterous control through compiled task fields. Before execution, the agent reasons about the instruction and the scene, compiling its decisions into a stateful potential field over the policy's action space. At run time, the field evaluates each action chunk proposed by a frozen visuomotor policy. It keeps chunks that make progress, corrects those that deviate from the agent's decisions, and leaves the policy in full control near each target. With no agent queries in the control loop, execution remains smooth while preserving the policy's reactivity and robustness during contact-rich manipulation. On four real-world bimanual tasks, COMPASS improves the average success rate from 6.7% to 76.7%. Further experiments highlight the complementary roles of agent reasoning and policy motor skills. Project page: https://compass-field.github.io",
+          "extra": {
+            "authors": [
+              "Xiaoshen Han",
+              "Jiahang Cao",
+              "Xinghang Li",
+              "Tao Kong",
+              "Hang Lai",
+              "Weinan Zhang"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI",
+              "cs.CV"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2611.37941v1"
+          },
+          "score": 8.0,
+          "summary": "用编译任务场桥接VLM推理与灵巧操作策略，实现模糊指令下的精细机器人控制。"
+        },
+        {
+          "section": "paper",
+          "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+          "url": "https://arxiv.org/abs/2611.37936v1",
+          "source": "arXiv",
+          "published_at": "2026-11-27T18:57:10Z",
+          "raw_text": "Weight-space programming, the ability to read a network's weights and edit them directly without gradients, is an emerging capability of coding agents. We introduce Bench the Weights, a benchmark that tests whether AI agents can debug neural networks in weight space. Each of its 42 problems is a public pretrained network, from seven domains and with up to 230 million parameters, in which a bug-injection agent has placed two or three targeted bugs. The bugs touch at most 3% of the weights, are hard to spot, resist simple workarounds and can be reversed exactly. A solver agent receives the modified network with 25 minutes and 50 forward passes on a CPU, no gradients and no indication that anything has been changed, and we score the share of the lost performance it recovers on a hidden test split. Across 19 frontier models running in their providers' harnesses, the best agent, GPT-6.2 Astra in Codex, recovers 80% on average and solves 30 to 31 of the 42 problems, with at least 75% recovery, while most models recover between 10% and 38%. Trajectory analysis shows that agents usually locate the bugs but often undo correct edits that do not yet improve the score. Performance increases with more time, from 25% to 83% for Gemini 4 Neon at two hours, and has improved quickly across model releases.",
+          "extra": {
+            "authors": [
+              "Robin Faro",
+              "Antonio Lopardo",
+              "Andrea Miele",
+              "Aurelien Lucchi",
+              "Ilija Bogunovic"
+            ],
+            "categories": [
+              "cs.LG",
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2611.37936v1"
+          },
+          "score": 8.0,
+          "summary": "首个测试AI Agent直接在权重空间调试神经网络能力的基准，42个真实bug任务。"
+        },
+        {
+          "section": "paper",
+          "title": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
+          "url": "https://arxiv.org/abs/2611.37906v1",
+          "source": "arXiv",
+          "published_at": "2026-11-27T18:48:28Z",
+          "raw_text": "Intensive care unit (ICU) monitoring requires continuous integration of evolving patient records, yet conventional alarm systems lack comprehensive contextual explanations and patient-specific adaptability, generating redundant alerts and still burdening clinicians with repeated review. We developed ICUGuardian, a longitudinal clinical agentic assistant powered by large-language models. It is a multi-agent system with chronological clinical memory that coordinates ICU-specific tools and draws on clinical guidelines to support proactive monitoring and free-text interaction with clinicians. In time-gated replay evaluation with 317.5 patient-days (7,742 hourly decision points) from MIMIC-IV, eICU-CRD and NWICU, ICUGuardian achieved the highest F1 for intervention anticipation and deterioration detection among rule-based, machine-learning and five single-agent LLM baselines. Compared with the GPT-5.5 single-agent baseline with basic memory support, Qwen3.5-based ICUGuardian increased intervention recall from 54.1% to 78.7% with 43.9% fewer alerts and reduced question-answering hard failures from 16.9% to 7.6%, alongside consistent improvements over the same-backbone Qwen3.5 baseline. In source-blinded manual review, ICU physicians judged 82.6% of alert times appropriate, typically hours before treatment, and in interactive use rated 93.7% of answers usable and 97.6% free of safety concerns. These results support language-model agents with persistent memory as clinician-supervised assistants for ICU monitoring.",
+          "extra": {
+            "authors": [
+              "Qian Yang",
+              "Pengcheng Qiu",
+              "Qiaoyu Zheng",
+              "Kai Wang",
+              "Shanhua Tang",
+              "Yue Qiu",
+              "Weidi Xie",
+              "Ya Zhang",
+              "Chaoyi Wu"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2611.37906v1"
+          },
+          "score": 7.0,
+          "summary": "主动式ICU临床Agent持续整合病历并生成上下文解释，减少冗余警报与医生负担。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+          "extra": {
+            "stars": 213259,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "一站式API获取550+数据源，让AI Agent直接联网搜索和抓取，开箱即用。"
+        },
+        {
+          "section": "repo",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "source": "GitHub 经典",
+          "published_at": "2023-04-12T07:40:24Z",
+          "raw_text": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "extra": {
+            "stars": 162142,
+            "language": "Python",
+            "topics": [
+              "agent",
+              "agentic-ai",
+              "agentic-framework",
+              "agentic-workflow",
+              "ai",
+              "automation",
+              "claude",
+              "deepseek",
+              "genai",
+              "gpt",
+              "llm",
+              "low-code",
+              "mcp",
+              "nextjs",
+              "no-code",
+              "openai",
+              "python",
+              "skills",
+              "workflow"
+            ]
+          },
+          "score": 9.0,
+          "summary": "企业级AI应用开发平台，支持Agent工作流、RAG和模型管理，可私有化部署。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 43476,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 8.0,
+          "summary": "聚合多个AI订阅计划，自动切换额度，降低多Agent工具的使用成本。"
+        },
+        {
+          "section": "repo",
+          "title": "kajisho5/ffmpeg-skill",
+          "url": "https://github.com/kajisho5/ffmpeg-skill",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-03T14:33:38Z",
+          "raw_text": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+          "extra": {
+            "stars": 12812,
+            "language": "Python",
+            "topics": [
+              "agent-skills",
+              "ai-agents",
+              "audio-processing",
+              "captions",
+              "claude-code",
+              "codex",
+              "coding-agent",
+              "cursor",
+              "ffmpeg",
+              "gemini-cli-extension",
+              "loudness-normalization",
+              "mcp",
+              "mcp-server",
+              "model-context-protocol",
+              "python",
+              "subtitles",
+              "transcoding",
+              "video",
+              "video-editing",
+              "whisper"
+            ]
+          },
+          "score": 8.0,
+          "summary": "为编码Agent提供本地视频编辑能力，42种FFmpeg工具，无需云服务。"
+        },
+        {
+          "section": "repo",
+          "title": "wheresryan22/anatomy",
+          "url": "https://github.com/wheresryan22/anatomy",
+          "source": "GitHub 新星",
+          "published_at": "2026-10-08T10:12:49Z",
+          "raw_text": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
+          "extra": {
+            "stars": 29831,
+            "language": "JavaScript",
+            "topics": [
+              "agent-skill",
+              "open-source",
+              "svg",
+              "vizualization"
+            ]
+          },
+          "score": 7.0,
+          "summary": "Agent技能：自动生成机器和复杂系统的交互式等距插图，输出SVG。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Jensen Huang scheduled to testify before Congress this week",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
+          "source": "The Verge",
+          "published_at": "2026-11-29T21:43:48Z",
+          "raw_text": "Nvidia's on-again, off-again CEO is scheduled to testify before both houses of Congress this week. Nvidia General Counsel Tim Teter will also face questioning from members of select House committees in a closed-door session on Wednesday. On Tuesday, members of three different House committees, including the intelligence and foreign affairs committees, will sit Huang down […]",
+          "extra": {},
+          "score": 9.0,
+          "summary": "英伟达CEO黄仁勋本周将赴国会作证，AI芯片巨头直面监管质询。"
+        },
+        {
+          "section": "news",
+          "title": "Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4",
+          "url": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
+          "source": "Hacker News",
+          "published_at": "2026-11-30T00:53:27Z",
+          "raw_text": "Article URL: https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4 Comments URL: https://news.ycombinator.com/item?id=50694304 Points: 173 # Comments: 99",
+          "extra": {},
+          "score": 8.0,
+          "summary": "英伟达Q4游戏GPU供应再砍20-30%，AI算力挤占消费市场信号明确。"
+        },
+        {
+          "section": "news",
+          "title": "Rocket, an Indian rival to Lovable and Replit, is shutting down",
+          "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+          "source": "TechCrunch",
+          "published_at": "2026-11-29T15:36:00Z",
+          "raw_text": "Backed by Accel and Salesforce Ventures, Rocket says it was left with just months of runway after investors canceled a planned funding round.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "印度AI编程助手Rocket因融资告吹关闭，反映AI初创融资环境趋冷。"
+        },
+        {
+          "section": "news",
+          "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
+          "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
+          "source": "TechCrunch",
+          "published_at": "2026-11-29T21:54:57Z",
+          "raw_text": "Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "智能隐形眼镜与绷带等贴身可穿戴技术突破，人机融合新方向。"
+        },
+        {
+          "section": "news",
+          "title": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+          "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+          "source": "The Verge",
+          "published_at": "2026-11-28T18:54:58Z",
+          "raw_text": "Android Authority found code in the beta for One UI 9.5 referring to a feature called Recompose that might let you change the angle of a photo after you've taken it. The code is part of Samsung's Photo Editor app and builds on the existing Move tool. Users would be able to toggle between Move […]",
+          "extra": {},
+          "score": 6.0,
+          "summary": "三星测试AI照片角度重构图功能，端侧AI编辑能力再升级。"
+        },
+        {
+          "section": "news",
+          "title": "Sudoku's Hidden Rule",
+          "url": "https://cyrusjavan.com/posts/solving-with-uniqueness/",
+          "source": "Hacker News",
+          "published_at": "2026-11-30T03:49:48Z",
+          "raw_text": "Article URL: https://cyrusjavan.com/posts/solving-with-uniqueness/ Comments URL: https://news.ycombinator.com/item?id=50695539 Points: 182 # Comments: 76",
+          "extra": {},
+          "score": 5.0,
+          "summary": "数独唯一性解法技术讨论，对AI推理与约束求解有启发价值。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+          "source": "OpenAI",
+          "published_at": "2026-11-24T13:00:00Z",
+          "raw_text": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "GPT-6 模型展示了通过推理和代码直接设计蛋白质结构与序列的能力，实验室验证了与五个靶点的结合。"
+        },
+        {
+          "section": "product",
+          "title": "Introducing Gemini 4 Neon",
+          "url": "https://deepmind.google/blog/introducing-gemini-4-neon/",
+          "source": "Google DeepMind",
+          "published_at": "2026-11-18T21:35:43Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 9.0,
+          "summary": "Gemini 4 Neon 正式发布，作为 Gemini 系列新模型，值得关注其能力升级。"
+        },
+        {
+          "section": "product",
+          "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+          "url": "https://huggingface.co/blog/video-trainium3",
+          "source": "Hugging Face",
+          "published_at": "2026-11-27T00:00:00Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Trainium3 芯片结合 LTX-2.5 模型实现视频生成，展示专用硬件与生成模型的协同进展。"
+        }
+      ]
+    }
+  ]
+}
