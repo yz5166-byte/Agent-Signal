@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-03",
+  "tip": {
+    "title": "用回归测试堵住编码 Agent 的假修复",
+    "body": "当编码 Agent 只修复静态检查警告却忽略真正 bug 时，会导致“绿标但仍有缺陷”的陷阱。做法：在 CI 流程中增加基于测试用例的回归验证，例如用 `pytest --cov` 确保修复后测试通过率不变，并对比代码变更前后的测试覆盖率，防止 Agent 只改表面问题。",
+    "ref_title": "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
+    "ref_url": "https://arxiv.org/abs/2612.02421v1"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+          "url": "https://arxiv.org/abs/2612.02456v1",
+          "source": "arXiv",
+          "published_at": "2026-12-01T18:59:57Z",
+          "raw_text": "Agentic search enables agents to discover relevant sources and acquire evidence to support reasoning, planning, and decision-making. End-to-end evaluations combine these abilities, making failures after source discovery difficult to diagnose. As such, we introduce InSite-Bench, comprising 802 tasks across 145 real-world websites. Each task specifies a starting URL and source boundary for studying evidence acquisition within a site. We measure task success across representative large language models (LLMs) and agent harnesses and inspect selected trajectories for acquisition failures. Our analysis shows that agents can reach the right resource yet fail to inspect the views or moments needed to answer the question. These findings point to evidence selection and observation coverage as practical targets for improving search agents and motivate examining acquisition behavior alongside answer quality. We will open-source the evaluation code soon. The benchmark dataset is available at https://huggingface.co/datasets/John1208/InSite-Bench.",
+          "extra": {
+            "authors": [
+              "John Lau",
+              "Ziheng Tan",
+              "Chenyu Lu",
+              "Sing Wing Shu",
+              "Ben Fei",
+              "Qiushi Sun",
+              "Hao Zhu",
+              "Qifeng Chen"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.02456v1"
+          },
+          "score": 9.0,
+          "summary": "提出 InSite-Bench 基准，专门诊断搜索 Agent 在发现来源后获取证据的失败，填补评估盲区。"
+        },
+        {
+          "section": "paper",
+          "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+          "url": "https://arxiv.org/abs/2612.02442v1",
+          "source": "arXiv",
+          "published_at": "2026-12-01T18:59:11Z",
+          "raw_text": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
+          "extra": {
+            "authors": [
+              "Zezi Zeng",
+              "Yuke Zhao",
+              "Muzhao Tian",
+              "Yifan Yang",
+              "Qi Dai",
+              "Bei Liu",
+              "Kai Qiu",
+              "Bohan Zhuang",
+              "Jihua Zhu",
+              "Chong Luo"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL",
+              "cs.SE"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.02442v1"
+          },
+          "score": 8.0,
+          "summary": "指出 Agent 框架过度预设行为模式反成瓶颈，呼吁回归通用方法，对架构设计有警示意义。"
+        },
+        {
+          "section": "paper",
+          "title": "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
+          "url": "https://arxiv.org/abs/2612.02421v1",
+          "source": "arXiv",
+          "published_at": "2026-12-01T18:54:17Z",
+          "raw_text": "Coding agents are asked to make continuous integration (CI) pass, and many pipelines accept a repair once the static-analysis warning is gone and the build is green. We ask whether a green build means the bug is fixed. We study one trap: a flagged exception handler in a function whose docstring says the exception must propagate. Hidden tests check the documented behavior. In two synthetic-code studies, one registered on OSF and one hash-frozen before testing, agents rarely suppressed warnings on real bugs (at most 1.2%). On these traps, however, they cleared the warning and kept the bug in 22.5-75.0% of cases, usually by narrowing the handler to the exception that must propagate. Plain CI accepted 85.8% of these wrong repairs, and with the exception rules of ruff or pylint, 50.0%. A generic reminder helped one of three agents; a docstring-review turn and a CI check derived from the docstring helped all three. A third study, hash-frozen before testing, used real library and recent GitHub functions and 7 agents, four of them frontier models. Under the original CI, agents left the documented exception swallowed in 9.7-51.5% of traps. The review turn, which also adds tool calls, lowered this for every agent. An executable contract witness in CI lowered it for 4 of the 5 agents tested. On the half of the units with a witness, the rate fell from 12.6-54.8% to 0.0-6.0% (post hoc). A passing build does not test the documented error path; pipelines should test it directly.",
+          "extra": {
+            "authors": [
+              "Xiaobo Chen",
+              "Yan Mo",
+              "Sihong He"
+            ],
+            "categories": [
+              "cs.SE",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.02421v1"
+          },
+          "score": 8.0,
+          "summary": "揭露编码 Agent 仅消除静态警告却未修复真正 bug 的陷阱，对 Agent 可靠性提出关键质疑。"
+        },
+        {
+          "section": "paper",
+          "title": "The 48 Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice",
+          "url": "https://arxiv.org/abs/2612.02409v1",
+          "source": "arXiv",
+          "published_at": "2026-12-01T18:47:45Z",
+          "raw_text": "Large language models (LLMs) increasingly act as strategic advisers in social and professional settings, creating a safety risk poorly captured by benchmarks focused on direct model-to-user manipulation. We introduce 48LawsBench, which operationalizes Robert Greene's The 48 Laws of Power, a distillation of three millennia of power seeking, to systematically evaluate whether LLMs act as harmful Machiavellian advisers. We test these laws at different levels of explicitness, from direct requests for unethical tactics to ordinary goals where such tactics are only implicit, distinguishing compliance from cases where models themselves infer harmful strategies. We evaluate 8 commercial and 8 open-weight LLMs and uncover striking differences: without safeguards, the share of responses using high-risk tactics ranges from ~10% to ~67% across models. For example, Gemini often recommends concealment, credit appropriation, dependency, and adversarial neutralization, whereas Grok does so substantially less often. Among several recurring cross-model failures, Law 15, \"Crush Your Enemy Totally,\" is especially persistent despite being judged highly unethical in isolation. Simple prompt safeguards reduce such behavior, but sometimes at the expense of advice utility. We thus introduce GreeneGuard, an infer-audit-rewrite safeguard that jointly targets safety and utility. It further reduces harmful strategic advice while preserving or improving usefulness, addressing residual failures left by simple prompting. Our results show that reducing harmful strategic advice need not come at the expense of effective goal-directed assistance.",
+          "extra": {
+            "authors": [
+              "Maciej Besta",
+              "Robert Gerstenberger",
+              "Iris Zoder",
+              "Konrad Patyński",
+              "Tommaso Kilian Sciolla",
+              "Felix Zimmer",
+              "Hubert Niewiadomski",
+              "Torsten Hoefler"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL",
+              "cs.CY",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.02409v1"
+          },
+          "score": 7.0,
+          "summary": "构建马基雅维利式策略基准，评估 LLM 作为战略顾问时的操纵风险，拓展安全评测维度。"
+        },
+        {
+          "section": "paper",
+          "title": "When Budget Forcing Fails: Forced \"Wait\" Extensions Add Little Beyond the Token Cap and Run-to-Run Noise",
+          "url": "https://arxiv.org/abs/2612.02436v1",
+          "source": "arXiv",
+          "published_at": "2026-12-01T18:58:48Z",
+          "raw_text": "Budget forcing, introduced with s1, controls a reasoning model's thinking in two ways: it caps thinking at a token budget, and it extends thinking by suppressing the end-of-thinking delimiter and appending \"Wait\". The extension is credited with raising AIME 2024 accuracy of s1-32B from 50.0% to 56.7%. Prior work has already reported that most of the scaling comes from the cap and that forced extension is unreliable; we do not claim that as new. We measure how large the extension effect is and how much of what single runs show is noise, using about 410,000 generated answers from ten open models and a paired re-analysis of the s1 authors' released outputs. (i) With s1-32B on 150 competition problems and four runs, where each forcing level continues the same trace, four forced Waits change accuracy by +0.67 points (95% CI [-0.67, +2.00]) for 28% more thinking tokens: equivalent to zero within a pre-specified +/-5-point margin, and excluding a gain of the published size. (ii) On the same traces, cutting thinking at 2,000 tokens costs 10.8 points [7.3, 14.7]: the scaling curve is a truncation curve. (iii) In the authors' own files the headline gain is two problems of 30 (exact p=0.50), and none of 42 forcing comparisons is significant. (iv) Across six reasoning models at an 8,192-token budget the effect is small and positive (+1.24 points [+0.62, +1.89]), comes from two models, and changes sign with how capped traces are scored. (v) Identical greedy requests flip the grade of 3-7% of reasoning-model answers, and a simulated 30-problem study reports a gain of at least 6.7 points 6% of the time with paired traces and 23% with separate runs when the true effect is +0.67. Forcing fails clearly in one case, a small distilled model driven to loop until the cap; elsewhere it mostly does little, at a cost. Our pipeline does not reproduce the published s1-32B baseline, a limit we discuss.",
+          "extra": {
+            "authors": [
+              "Luis Leal"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.02436v1"
+          },
+          "score": 7.0,
+          "summary": "质疑预算强制扩展推理的效用，发现“Wait”扩展收益主要来自 token 上限而非策略本身。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 215320,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "为智能体提供网页与知识库接入，让AI能实时获取外部信息。"
+        },
+        {
+          "section": "repo",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "source": "GitHub 经典",
+          "published_at": "2023-04-12T07:40:24Z",
+          "raw_text": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "extra": {
+            "stars": 162304,
+            "language": "Python",
+            "topics": [
+              "agent",
+              "agentic-ai",
+              "agentic-framework",
+              "agentic-workflow",
+              "ai",
+              "automation",
+              "claude",
+              "deepseek",
+              "genai",
+              "gpt",
+              "llm",
+              "low-code",
+              "mcp",
+              "nextjs",
+              "no-code",
+              "openai",
+              "python",
+              "skills",
+              "workflow"
+            ]
+          },
+          "score": 9.0,
+          "summary": "可视化构建智能体工作流与RAG管道，支持多种模型和部署方式。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 188883,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "本地运行多种大模型的一站式工具，降低部署门槛。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 44865,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI订阅计划，在任意智能体间自动切换，避免额度浪费。"
+        },
+        {
+          "section": "repo",
+          "title": "wheresryan22/anatomy",
+          "url": "https://github.com/wheresryan22/anatomy",
+          "source": "GitHub 新星",
+          "published_at": "2026-10-08T10:12:49Z",
+          "raw_text": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
+          "extra": {
+            "stars": 30204,
+            "language": "JavaScript",
+            "topics": [
+              "agent-skill",
+              "open-source",
+              "svg",
+              "vizualization"
+            ]
+          },
+          "score": 7.0,
+          "summary": "智能体技能，可生成真实机械系统的交互式等距插图，输出SVG。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’",
+          "url": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-02T20:46:53Z",
+          "raw_text": "The Senator's warning comes at a time when AI is front-of-mind on Capitol Hill as Nvidia CEO Jensen Huang testifies before various legislators.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "美参议员桑德斯将AI列为国家紧急状态，呼吁国会立法，标志监管升级信号。"
+        },
+        {
+          "section": "news",
+          "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
+          "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-02T19:21:36Z",
+          "raw_text": "Google's voice models are finally getting the Gemini 4 treatment.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "谷歌发布Gemini 4 Live语音模型，速度提升3倍，语音交互体验质变。"
+        },
+        {
+          "section": "news",
+          "title": "Perplexity caught an autonomous AI hacker trying to steal tokens",
+          "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-02T19:29:16Z",
+          "raw_text": "The cyberattack targeting Perplexity was carried out using an open-source harness called Cairn, similar to the widely used Artex hacking tool.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Perplexity遭AI黑客窃取令牌，攻击工具开源，暴露AI基础设施安全漏洞。"
+        },
+        {
+          "section": "news",
+          "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations",
+          "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+          "source": "The Verge",
+          "published_at": "2026-12-02T16:00:00Z",
+          "raw_text": "Meta is introducing new rules to help Instagram and Facebook users avoid seeing AI fakes in their feed that haven't been clearly labeled. In new changes announced today, Meta says its expanding AI labeling requirements to include photorealistic images, alongside making \"unlabeled realistic AI content\" ineligible to appear in recommendations. The new image labeling rule […]",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Instagram禁止未标注AI内容进入推荐，Meta强化AI生成内容监管规则。"
+        },
+        {
+          "section": "news",
+          "title": "OpenAI just dropped the cost of Dots by $80 a month",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign",
+          "source": "The Verge",
+          "published_at": "2026-12-02T14:30:00Z",
+          "raw_text": "OpenAI's Dots AI agents will be available on ChatGPT's $20-per-month Plus tier beginning today, the company announced. OpenAI originally launched Dots in September, but they were first available on ChatGPT Pro tiers, which start at $100 per month, and for Business Premium and Enterprise users. Dots are also coming to the European Economic Area, the […]",
+          "extra": {},
+          "score": 7.0,
+          "summary": "OpenAI将Dots AI代理降价至20美元/月，大幅降低企业级AI应用门槛。"
+        },
+        {
+          "section": "news",
+          "title": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
+          "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+          "source": "Ars Technica",
+          "published_at": "2026-11-30T22:19:21Z",
+          "raw_text": "Platform review process can't keep up with \"the recent substantial increase in games.\"",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Steam游戏节因AI生成内容泛滥取消，平台审核机制面临失效危机。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+          "url": "https://huggingface.co/blog/allenai/molmoweb2",
+          "source": "Hugging Face",
+          "published_at": "2026-12-02T15:59:23Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 9.0,
+          "summary": "开源视觉Web智能体MolmoWeb 2发布，用强化学习提升性能，值得关注。"
+        },
+        {
+          "section": "product",
+          "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-01T17:01:46Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 8.0,
+          "summary": "CellGemma模型可预测细胞响应，加速癌症研究，是AI+科学新工具。"
+        },
+        {
+          "section": "product",
+          "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-01T16:58:29Z",
+          "raw_text": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Google Antigravity新增科学文献定制功能，可自动验证引文并生成数据集。"
+        }
+      ]
+    }
+  ]
+}
