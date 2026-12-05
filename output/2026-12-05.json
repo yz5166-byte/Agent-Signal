@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-05",
+  "tip": {
+    "title": "用 FireCrawl 让 Agent 安全抓取网页",
+    "body": "当你的 Agent 需要从网页获取结构化信息（如产品列表、新闻摘要）时，直接爬取常因反爬或动态内容失败。FireCrawl 专为此设计：它像浏览器一样渲染页面，返回干净 Markdown。用法：`pip install firecrawl-py`，然后 `from firecrawl import FirecrawlApp; app = FirecrawlApp(api_key='...'); markdown = app.scrape_url('https://example.com')`。注意 API Key 需从官网申请，免费额度足够开发测试。",
+    "ref_title": "firecrawl/firecrawl",
+    "ref_url": "https://github.com/firecrawl/firecrawl"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "Agentic Geometric Perception",
+          "url": "https://arxiv.org/abs/2612.06322v1",
+          "source": "arXiv",
+          "published_at": "2026-12-03T18:59:57Z",
+          "raw_text": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.",
+          "extra": {
+            "authors": [
+              "Seokju Cho",
+              "Chan Hee Song",
+              "Abhishek Badki",
+              "Hang Su",
+              "Bowen Wen",
+              "Ryo Hachiuma",
+              "Byung-Kwan Lee",
+              "Siyi Chen",
+              "Valts Blukis",
+              "Chiao-An Yang",
+              "Sifei Liu",
+              "Stan Birchfield",
+              "Jan Kautz",
+              "Seungryong Kim",
+              "Yu-Chiang Frank Wang",
+              "Min-Hung Chen"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.06322v1"
+          },
+          "score": 9.0,
+          "summary": "Agent 动态组合工具解决 3D 几何感知问题，展示自适应策略新范式。"
+        },
+        {
+          "section": "paper",
+          "title": "Learning to Learn Experiential Knowledge",
+          "url": "https://arxiv.org/abs/2612.06319v1",
+          "source": "arXiv",
+          "published_at": "2026-12-03T18:59:55Z",
+          "raw_text": "Language models remain limited at improving across a stream of tasks by learning from experience. We study experiential knowledge accumulation: converting earlier task trajectories into reusable knowledge in free-form text that improves performance on later tasks. Although memory harnesses and workflows are effective, they are insufficient alone: models often fail to abstract rules or procedures that are salient for reuse, and instead record task-specific details that do not generalize to future tasks. We therefore propose to learn the memory update policy from outcomes on later tasks, using a minimal harness that leaves the model free to decide what to retain. Our method, NoteTaker, trains a notebook model that rewrites a persistent notebook after each task, in two stages: SFT on teacher-generated notebook updates, followed by RL on short task streams, where each update receives credit only from the rewards of subsequent tasks it can influence. On 40-task streams from AppWorld, ALFWorld, and MiniGrid, with Qwen3.5-9B solving the tasks, our trained 9B notebook model raises average held-out success from 33.6 to 53.8, outperforming prior memory harnesses paired with the untrained model, as well as several much larger notebook models. These gains also transfer to held-out tools and environments, to trajectories from other task models, to streams longer than those seen in training, and to other benchmarks in most cases. Our analysis shows that our causal accumulated reward learns more efficiently than the trajectory-outcome and next-task rewards used in prior work, since knowledge often pays off several tasks later.",
+          "extra": {
+            "authors": [
+              "Tong Chen",
+              "Teng Xiao",
+              "Mohan Cao",
+              "Chuanyang Jin",
+              "Faeze Brahman",
+              "Akari Asai",
+              "Hannaneh Hajishirzi",
+              "Luke Zettlemoyer"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.06319v1"
+          },
+          "score": 8.0,
+          "summary": "让 LLM 从任务经验中积累知识，提升跨任务泛化能力，实用性强。"
+        },
+        {
+          "section": "paper",
+          "title": "FireAnt: Efficient on-device agentic phone control",
+          "url": "https://arxiv.org/abs/2612.06285v1",
+          "source": "arXiv",
+          "published_at": "2026-12-03T18:54:57Z",
+          "raw_text": "Most work on autonomous phone control treats efficiency as a question of agent design alone: shrink or speed up the policy while leaving the environment it acts in - almost always a real, GUI-first application, driven through screenshots and a vision-language backbone - untouched. This default is not incidental: public benchmarks that control include the controlling of real apps don't offer workarounds when those apps only expose GUI as interfacing option. As a result, the strongest available agents for that interface are large vision-language models (LVMs). Attempts at increasing system efficiency start from LVMs as starting point, rather than as a property of the system as a whole. We argue efficiency is instead an end-to-end property of the environment and the agent together, and should be designed for jointly from the outset. We instantiate this view with an API-first framework for agentic phone control, called FireAnt: target applications are mocked as lightweight FastAPI servers rather than full GUI stacks, giving a cheap, scalable substrate for data generation and training; the agent plans and acts exclusively over these structured APIs, never over pixels; and a Portable Action Layer reconciles the interface differences between this mocked training-time environment and the real, on-device target environment, so the same policy deploys to either without retraining. Our harness is also flexible and enables different common agentic functionalities (like context management or safety). Training with the mock environments and the Portable Action Layer, the resulting policy Pareto-dominates the GUI-grounded and frontier general-purpose baselines in success rate versus efficiency on both MobileWorld and MobileGym++, and we show it enables efficient control of real phone applications under the memory and latency constraints of on-device deployment.",
+          "extra": {
+            "authors": [
+              "Amir Jalalirad",
+              "Tribhuvanesh Orekondy",
+              "Aleix Torres-Camps",
+              "Alex Batlle Casellas",
+              "Aleksandr Ermolov",
+              "Arnau Padres Masdemont",
+              "Motasem Alfarra",
+              "Dharmesh Tailor",
+              "Corrado Rainone",
+              "Davide Belli",
+              "Suparna S Nair",
+              "Christos Louizos",
+              "Jordi Ros-Giralt",
+              "Ork de Rooij",
+              "Arash Behboodi",
+              "Bence Major"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.06285v1"
+          },
+          "score": 8.0,
+          "summary": "提出高效端侧手机 Agent，兼顾速度与任务完成率，落地价值高。"
+        },
+        {
+          "section": "paper",
+          "title": "Language to Co-Design (L2D): Towards Self Evolving Robots",
+          "url": "https://arxiv.org/abs/2612.06259v1",
+          "source": "arXiv",
+          "published_at": "2026-12-03T18:46:26Z",
+          "raw_text": "Designing a robot requires expertise in both complex mechanics and control, and relies on slow cycles of guessing, prototyping, and testing to find where design and behavior align. This raises a fundamental question: can robot design be made as simple as describing what we want a robot to do? We present Language to Co-Design (L2D), a training-free co-design framework that turns a prompt and a starting robot into an optimized design and controller, along with manufacturable parts. L2D introduces 1) prompt-to-design proposals grounded in measured physics, where language decides what to change and simulation decides how much; 2) a general co-design space across arms, grippers, hands, quadrupeds, and humanoids, spanning kinematics, motors, added joints, and continuous contact shapes; and 3) a training-free path from prompt to fabrication, in which added parts are optimized under simulated loads, 3D printed, and deployed on hardware. We demonstrate L2D on 15 tasks across five robot families, with two tasks on real hardware. Real and simulation results are available on our project website.",
+          "extra": {
+            "authors": [
+              "Kehlani Fay",
+              "Michael Tolley",
+              "Sha Yi",
+              "Xiaolong Wang"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.06259v1"
+          },
+          "score": 7.0,
+          "summary": "用自然语言描述需求即可协同设计机器人，简化设计-控制闭环。"
+        },
+        {
+          "section": "paper",
+          "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+          "url": "https://arxiv.org/abs/2612.06308v1",
+          "source": "arXiv",
+          "published_at": "2026-12-03T18:59:09Z",
+          "raw_text": "Existing approaches for failure prediction in vision-language-action models (VLAs) rely on information derived from policy inputs, outputs, and latent representations. However, the predictive value of relationships among internal signals, such as attention weights, value vectors, and hidden states, and their evolution during execution remains underexplored. We hypothesize that these patterns can support early and accurate prediction of a VLA's eventual failure. To capture these patterns, we introduce WAIT features, a set of hypothesis-driven introspective features organized around four categories: World Sensitivity, Attention-Attribution Agreement, Internal Coordination, and Temporal Consistency. We then learn temporal patterns over these features using episode-level outcome labels. Across three policy families and two LIBERO-based task settings, our models predict failures earlier and more accurately than existing methods and generalize to unseen tasks.",
+          "extra": {
+            "authors": [
+              "Ziyao Shangguan",
+              "Ann Song",
+              "Tesca Fitzgerald"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.06308v1"
+          },
+          "score": 7.0,
+          "summary": "利用 VLA 模型内部信号预测失败，提升机器人操作可靠性。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 216948,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "为智能体提供网页和知识库接入，提升信息获取能力。"
+        },
+        {
+          "section": "repo",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "source": "GitHub 经典",
+          "published_at": "2023-04-12T07:40:24Z",
+          "raw_text": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "extra": {
+            "stars": 162442,
+            "language": "Python",
+            "topics": [
+              "agent",
+              "agentic-ai",
+              "agentic-framework",
+              "agentic-workflow",
+              "ai",
+              "automation",
+              "claude",
+              "deepseek",
+              "genai",
+              "gpt",
+              "llm",
+              "low-code",
+              "mcp",
+              "nextjs",
+              "no-code",
+              "openai",
+              "python",
+              "skills",
+              "workflow"
+            ]
+          },
+          "score": 9.0,
+          "summary": "一站式构建智能体工作流与RAG，支持多种部署方式。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 189174,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "本地运行多种大模型，方便开发者测试和部署。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 45836,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI订阅计划，在任意智能体间共享使用。"
+        },
+        {
+          "section": "repo",
+          "title": "wheresryan22/anatomy",
+          "url": "https://github.com/wheresryan22/anatomy",
+          "source": "GitHub 新星",
+          "published_at": "2026-10-08T10:12:49Z",
+          "raw_text": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
+          "extra": {
+            "stars": 30462,
+            "language": "JavaScript",
+            "topics": [
+              "agent-skill",
+              "open-source",
+              "svg",
+              "vizualization"
+            ]
+          },
+          "score": 7.0,
+          "summary": "智能体技能，可生成复杂系统的交互式等距插图。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+          "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+          "source": "Hacker News",
+          "published_at": "2026-12-05T01:56:13Z",
+          "raw_text": "https://github.com/openai/math/tree/main/preprints/Exotic-fo... Comments URL: https://news.ycombinator.com/item?id=50769342 Points: 183 # Comments: 104",
+          "extra": {},
+          "score": 9.0,
+          "summary": "OpenAI 发布数学论文，声称推翻四维光滑庞加莱猜想，AI 推动基础数学突破。"
+        },
+        {
+          "section": "news",
+          "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+          "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-05T00:14:47Z",
+          "raw_text": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "OpenAI 年化收入达 500 亿美元，但季度停滞，新模型计费问题引发关注。"
+        },
+        {
+          "section": "news",
+          "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+          "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-05T01:29:08Z",
+          "raw_text": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
+          "extra": {},
+          "score": 8.0,
+          "summary": "英伟达因黄仁勋调查延迟财报，SEC 文件直指高层管理问题，影响投资者信心。"
+        },
+        {
+          "section": "news",
+          "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+          "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-04T22:07:35Z",
+          "raw_text": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "台积电再投 1000 亿美元扩建亚利桑那工厂，应对全球芯片需求激增。"
+        },
+        {
+          "section": "news",
+          "title": "DoorDash systems were hacked using ‘automated AI tools’",
+          "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+          "source": "The Verge",
+          "published_at": "2026-12-04T13:57:34Z",
+          "raw_text": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash, hackers accessed its systems using \"automated AI tools,\" and users who have had their information exposed have been directly contacted. \"The user data impacted […]",
+          "extra": {},
+          "score": 7.0,
+          "summary": "DoorDash 遭 AI 工具攻击致数据泄露，暴露自动化攻击对企业的实际威胁。"
+        },
+        {
+          "section": "news",
+          "title": "Amazon tightens safety rules after AI toys teach kids about knives and sex",
+          "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-03T21:38:30Z",
+          "raw_text": "Chatbot-powered toys need \"pre-approval,\" content filtering before being sold.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "亚马逊收紧 AI 玩具安全规则，因产品教儿童危险内容，凸显监管滞后。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "url": "https://huggingface.co/blog/qwen4",
+          "source": "Hugging Face",
+          "published_at": "2026-12-04T00:00:00Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 9.0,
+          "summary": "Qwen 4 发布，将前沿智能能力部署到端侧设备，值得关注。"
+        },
+        {
+          "section": "product",
+          "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "source": "Google Research",
+          "published_at": "2026-12-03T17:11:00Z",
+          "raw_text": "Generative AI",
+          "extra": {},
+          "score": 8.0,
+          "summary": "MedGemma 2 发布，是面向健康AI开发者的最强开源模型。"
+        },
+        {
+          "section": "product",
+          "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+          "url": "https://huggingface.co/blog/allenai/molmo3",
+          "source": "Hugging Face",
+          "published_at": "2026-12-03T15:55:32Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Molmo 3 发布，为开放视觉语言模型带来3D理解与定位能力。"
+        }
+      ]
+    }
+  ]
+}
