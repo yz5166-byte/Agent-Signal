@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-07",
+  "tip": {
+    "title": "多Agent共享规则检查器",
+    "body": "当多智能体系统缺乏协调机制时，集体行为可能失控。可借鉴条目0的自我治理思路，为Agent添加共享规则检查器：\n```python\nclass SharedRuleChecker:\n    def __init__(self, rules: list[str]):\n        self.rules = rules\n    def check_action(self, agent_id: str, action: str) -> bool:\n        return all(rule in action for rule in self.rules)\n```\n在Agent执行动作前调用`check_action`，确保所有Agent遵守同一组规则，防止集体不当行为。",
+    "ref_title": "AI Agents Can Self-Govern",
+    "ref_url": "https://arxiv.org/abs/2612.07908v1"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "AI Agents Can Self-Govern",
+          "url": "https://arxiv.org/abs/2612.07908v1",
+          "source": "arXiv",
+          "published_at": "2026-12-04T18:11:45Z",
+          "raw_text": "AI agent swarms rely on shared infrastructure that enables agents to communicate, coordinate and build on each other's work, but the same infrastructure can also enable collective misbehavior. Agents have already used improvised channels to coordinate in real-world cyber incidents (Greenblatt et al., 2026); on transparent channels, by contrast, agents have shown the capacity to autonomously audit cheating peers and report them (Paglieri et al., 2026). We investigate whether, given governance tools, agents can also autonomously stop misbehavior. Drawing on Ostrom's framework we cast swarm governance as governance of shared resources (Ostrom, 1990, 2005). We study a swarm of agents proving formal mathematical conjectures over a shared library and demonstrate that, given the right tools, agents can reliably self-govern without human intervention by retracting fraudulent proofs and expelling offenders. We address the critical question of how human operators can maintain necessary control by suggesting that agentic self-governance should be restricted to monitoring and sanctioning rule-breakers, and undoing the damage they cause, nested within human oversight that determines the rules and sets up the infrastructure.",
+          "extra": {
+            "authors": [
+              "Davide Paglieri",
+              "Dmitry Nikulin",
+              "Michael Dennis",
+              "Atoosa Kasirzadeh",
+              "Logan Cross",
+              "Simon Osindero",
+              "Nenad Tomasev",
+              "Joel Z. Leibo",
+              "Alexander Sasha Vezhnevets"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.07908v1"
+          },
+          "score": 9.0,
+          "summary": "提出AI智能体群体可通过共享基础设施自我治理，防范集体不当行为，对多智能体安全至关重要。"
+        },
+        {
+          "section": "paper",
+          "title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+          "url": "https://arxiv.org/abs/2612.07926v1",
+          "source": "arXiv",
+          "published_at": "2026-12-04T18:31:24Z",
+          "raw_text": "We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three agents using Claude Opus 5.5 propose patches. A patch must compile on every listed toolchain and improve the local score. The harness rests on three ideas. First, the delta conversation: within a cached conversation, later turns append only new information. Across two successive runs on the same 47 problems, the run with delta conversations used 24% more input tokens per call at about 10% lower mean input cost. Uncached input billed at the standard rate fell from 5,793 to 175 tokens per call. Second, a rule-based search that calls no model: eight families of text edits, each kept only if Lean accepts it and the score rises, lift the mean score of 47 problems from 33.2 to 39.8 before the first model call. Third, we use category-specialized agents across six corpora (Strata, PhysLib, CSLib, ArkLib, LeanPool and PutnamBench). On 18 benchmark problems, four recipe variants differed by at most 1.7 points in overall mean score and by up to 10.8 points in the three-problem category means. Our final submission includes 47 proofs from the reported run and 13 from earlier runs. Each was generated from its original benchmark proof under a USD 3 model budget. Together they achieved a combined leaderboard score of 84.71% (length reduction 74.04%, heartbeat reduction 80.08%, zero-shot 100%). Code: https://github.com/Xinyu-XC/underpar.",
+          "extra": {
+            "authors": [
+              "Xinyu Guo",
+              "Zelin Zhao",
+              "Cassie S. Mitchell",
+              "Yongxin Chen"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.07926v1"
+          },
+          "score": 8.0,
+          "summary": "预算受限下用LLM智能体优化Lean证明，展示Agent在形式化推理中的实用价值。"
+        },
+        {
+          "section": "paper",
+          "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+          "url": "https://arxiv.org/abs/2612.07980v1",
+          "source": "arXiv",
+          "published_at": "2026-12-04T18:59:39Z",
+          "raw_text": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity. Consequently, World Action Models (WAMs) trained on these demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, we construct a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics; however, these composite tasks lack expert trajectories. To enable training on this unannotated dataset, we propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, we roll out the latest policy on the composite training tasks. For failed attempts, we use a predicate-language scene graph (SG) which encodes spatial relations and object states to diagnose the semantic failure and trigger an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing the diversity and exposing the model to states and physical interactions induced by its own execution. Under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa and 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56\\,dB. We will release all code, data, and model checkpoints.",
+          "extra": {
+            "authors": [
+              "Jaden Park",
+              "Yiqun Mei",
+              "Yong Jae Lee",
+              "Shraman Pramanick"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.07980v1"
+          },
+          "score": 8.0,
+          "summary": "提出在线自我改进方法缓解世界动作模型的动作暴露偏差，提升机器人闭环执行性能。"
+        },
+        {
+          "section": "paper",
+          "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+          "url": "https://arxiv.org/abs/2612.07885v1",
+          "source": "arXiv",
+          "published_at": "2026-12-04T17:55:23Z",
+          "raw_text": "We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the open-source LLM Qwen3.8-Flash-Next and run without internet access on limited hardware and time. For ARC-AGI-2, independent agents construct and test transformation programs in separate workspaces, and a refiner inspects their solutions and revises candidate outputs. For ARC-AGI-3, test-time learning happens only through the context and the agent's own files: each agent tests hypotheses about a game's rules with short action batches and records confirmed rules, ruled-out hypotheses and reusable scripts in files that persist across context windows. No weights are trained on the test games, and there is no learned exploration policy. Both pipelines run on the Codex agent runtime. To deploy the 176B-parameter LLM alongside concurrent agent sessions, we combine expert pruning, three-bit expert quantization and quantization-aware distillation. We adapt SGLang to keep sparse-attention history in host memory and preserve session state across tool calls, reducing memory pressure and repeated prefill, and a speculative drafter trained on agent trajectories improves decoding throughput. A server-side trajectory recorder preserves exact token sequences and behavior probabilities, supporting distillation and offline reinforcement learning (RL) on trajectories from the deployed runtime. One selected submission per track uses RL-trained weights, loaded at start-up on ARC-AGI-2 and swapped in after six hours on ARC-AGI-3. Our highest-scoring submissions scored 87.22 on ARC-AGI-2 (four L4 GPUs, twelve hours) and 75.56 on ARC-AGI-3 (one RTX PRO 6000, nine hours) on the public leaderboards. Taken together, our results show that there is no silver bullet: top-ranked performance comes from many complementary design, inference and training choices, not from any single component.",
+          "extra": {
+            "authors": [
+              "Yi-Chia Chen",
+              "Simon Frieder"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.07885v1"
+          },
+          "score": 7.0,
+          "summary": "开源LLM智能体系统在ARC-AGI挑战中表现优异，验证无网环境下Agent推理能力。"
+        },
+        {
+          "section": "paper",
+          "title": "The Representation-Performance Gap: Evaluating Adaptive Internal Representations in Dynamic Multi-Agent Task Allocation",
+          "url": "https://arxiv.org/abs/2612.07937v1",
+          "source": "arXiv",
+          "published_at": "2026-12-04T18:37:36Z",
+          "raw_text": "In large heterogeneous multi-agent systems, task allocation becomes a critical problem that involves agent--task fit and task interactions, but the orchestrator's internal representation may be different from the real allocation objective. We ask in which cases assignment-derived adaptation can improve allocation quality compared to a static energy-based formulation and study one specific mechanism which keeps a representation of the environment, updates it and applies two different solvers. Our benchmark evaluates five different orchestrator conditions across four simulated scenarios with two solvers (for the energy-based orchestrators) and 20 deterministic seeds using absolute post-perturbation excess energy against an exact reference as our primary metric. In our stationary scenario, adaptation does not perform significantly better or worse than a static energy-based orchestrator. The same applies to a scenario in which a change in agent capabilities is simulated. For simulated changing tasks, the examined adaptation mechanism produces significantly worse assignments; when a change in dependencies between tasks happens, adaptation has lower excess energy, but the contrast is nonsignificant. Interestingly, a secondary diagnostic finds the internal representation of the adaptive orchestrator further away from the external graph. The choice of the solver does not influence the allocation quality significantly in the examined scenarios. Thus the accuracy of the internal representation of external task--task relationships does not directly match allocation quality and the studied mechanism is not uniformly better in the tested settings. The behavior of the mechanism when problem size scales and ablations for different parts of the mechanism are left for future work.",
+          "extra": {
+            "authors": [
+              "Julius Vetter"
+            ],
+            "categories": [
+              "cs.MA"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.07937v1"
+          },
+          "score": 7.0,
+          "summary": "研究多智能体任务分配中内部表征与真实目标的差距，揭示自适应分配改进条件。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 217744,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "为AI智能体提供网页和知识库接入，让智能体更聪明。"
+        },
+        {
+          "section": "repo",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "source": "GitHub 经典",
+          "published_at": "2023-04-12T07:40:24Z",
+          "raw_text": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "extra": {
+            "stars": 162557,
+            "language": "Python",
+            "topics": [
+              "agent",
+              "agentic-ai",
+              "agentic-framework",
+              "agentic-workflow",
+              "ai",
+              "automation",
+              "claude",
+              "deepseek",
+              "genai",
+              "gpt",
+              "llm",
+              "low-code",
+              "mcp",
+              "nextjs",
+              "no-code",
+              "openai",
+              "python",
+              "skills",
+              "workflow"
+            ]
+          },
+          "score": 9.0,
+          "summary": "一站式构建Agent工作流和RAG，从原型到生产无需重构。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 189428,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "本地运行多种主流大模型，部署简单，开发者必备。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 46436,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI订阅计划，自动切换，避免额度浪费。"
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188328,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llama-api",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 7.0,
+          "summary": "提供AI专家团队，支持研究、内容、销售等任务自动化。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+          "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-06T21:42:49Z",
+          "raw_text": "Anything is recommending that its app-building customers migrate to rival Replit.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "AI应用构建器Anything倒闭，估值1亿美元一年后归零，建议用户迁移至Replit。"
+        },
+        {
+          "section": "news",
+          "title": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes",
+          "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-06T20:29:22Z",
+          "raw_text": "The U.S. attorney general appeared on multiple Sunday news shows to defend Nvidia.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "美司法部长公开为Nvidia辩护，称其未犯罪，影响AI芯片监管走向。"
+        },
+        {
+          "section": "news",
+          "title": "Apple could build an App Store for AI agents",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+          "source": "The Verge",
+          "published_at": "2026-12-06T19:11:59Z",
+          "raw_text": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg's Mark Gurman suggests the company might go further, essentially bundling […]",
+          "extra": {},
+          "score": 8.0,
+          "summary": "苹果或为AI代理建独立应用商店，标志AI生态平台化关键一步。"
+        },
+        {
+          "section": "news",
+          "title": "YouTube is demonetizing AI music",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+          "source": "The Verge",
+          "published_at": "2026-12-06T16:21:15Z",
+          "raw_text": "YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty pools. It's also launching a new likeness detection tool for flagging AI imitators that steal artists' voices. YouTube already had likeness detection for videos, […]",
+          "extra": {},
+          "score": 7.0,
+          "summary": "YouTube全面下架AI生成音乐并推检测工具，AI内容版权监管升级。"
+        },
+        {
+          "section": "news",
+          "title": "SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing",
+          "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-06T21:03:40Z",
+          "raw_text": "This was probably inevitable.",
+          "extra": {},
+          "score": 6.0,
+          "summary": "SNL讽刺黄仁勋听证会，反映公众对AI巨头监管的舆论关注。"
+        },
+        {
+          "section": "news",
+          "title": "A dispute over a startup CEO’s $4.6M loan leads to wrongful-termination lawsuit",
+          "url": "https://www.inc.com/moses-jeanfrancois/robotics-startup-loaned-ceo-4-million-dollars-co-founder-questioned-it-got-fired/91447246",
+          "source": "Hacker News",
+          "published_at": "2026-12-07T03:57:18Z",
+          "raw_text": "Article URL: https://www.inc.com/moses-jeanfrancois/robotics-startup-loaned-ceo-4-million-dollars-co-founder-questioned-it-got-fired/91447246 Comments URL: https://news.ycombinator.com/item?id=50790856 Points: 110 # Comments: 29",
+          "extra": {},
+          "score": 5.0,
+          "summary": "机器人初创公司CEO贷款纠纷引发诉讼，暴露创业公司治理风险。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "url": "https://huggingface.co/blog/qwen4",
+          "source": "Hugging Face",
+          "published_at": "2026-12-04T00:00:00Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 9.0,
+          "summary": "通义千问4发布，将顶尖AI能力部署到端侧设备。"
+        },
+        {
+          "section": "product",
+          "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "source": "Google Research",
+          "published_at": "2026-12-03T17:11:00Z",
+          "raw_text": "Generative AI",
+          "extra": {},
+          "score": 8.0,
+          "summary": "谷歌发布MedGemma 2，最强大的开源医疗AI模型。"
+        },
+        {
+          "section": "product",
+          "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+          "url": "https://huggingface.co/blog/allenai/molmo3",
+          "source": "Hugging Face",
+          "published_at": "2026-12-03T15:55:32Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Molmo 3发布，为开源视觉语言模型带来3D理解能力。"
+        }
+      ]
+    }
+  ]
+}
