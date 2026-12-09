@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-09",
+  "tip": {
+    "title": "无验证器的技能自进化",
+    "body": "当需要让Agent在专业任务中自主提升技能，但缺乏外部验证器时，可尝试无参考的自进化方法。做法：在Agent执行任务后，记录其动作序列与结果，用LLM对成功案例的动作进行总结，提取为可复用的技能模板。例如，用`agent.learn_from_experience(trajectory, outcome)`将成功路径抽象为技能，下次遇到类似场景时优先匹配。",
+    "ref_title": "Reference-Free Skill-Based Self-Evolution for Professional Work",
+    "ref_url": "https://arxiv.org/abs/2612.13587v1"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+          "url": "https://arxiv.org/abs/2612.13684v1",
+          "source": "arXiv",
+          "published_at": "2026-12-08T18:56:50Z",
+          "raw_text": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks. Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections. EmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue. To our knowledge, it is the first public corpus for interaction models with asynchronous delegation. Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time. Across Full-Duplex-Bench v1.0, v1.5, and v3, $τ$-Voice, VoiceBench, and OpenAudioBench, AmphionLive-1.0-9B delivers low latency with natural turn-taking and leads evaluated open full-duplex models on tool use. We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI. The release is at https://github.com/AmphionTeam/AmphionLive and the live demo page is at https://amphionlive.github.io",
+          "extra": {
+            "authors": [
+              "Jiaqi Li",
+              "Yutong Bian",
+              "Yanglin Zhang",
+              "Zihao Wang",
+              "Wancheng Niu",
+              "Luoyuan Zhang",
+              "Junjie Ma",
+              "Yingda Shen",
+              "Yuxiang Wang",
+              "Zhizheng Wu"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.AI",
+              "cs.SD"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.13684v1"
+          },
+          "score": 9.0,
+          "summary": "开源全双工语音交互智能体，提供数据、模型和实时对话框架，推动语音Agent落地。"
+        },
+        {
+          "section": "paper",
+          "title": "Reference-Free Skill-Based Self-Evolution for Professional Work",
+          "url": "https://arxiv.org/abs/2612.13587v1",
+          "source": "arXiv",
+          "published_at": "2026-12-08T17:45:43Z",
+          "raw_text": "Skill-based self-evolution offers a promising way for agents to learn from their experience, but existing methods largely rely on external verifiers to identify successful and failed trajectories. This assumption breaks down for many real-world professional tasks, where success is qualitative, implicit, and difficult to verify. In this paper, we study whether skill evolution can succeed in this non-verifiable setting. We adapt SkillOpt into SkillOpt-GDP, a fully reference-free pipeline that uses LLMs to critique trajectories, generate skills, and validate proposed updates without ground-truth verifiers or rubrics. On GDPval, SkillOpt-GDP improves weighted rubric scores by up to 5.0 absolute points, with learned skills transferring to unseen JobBench tasks for gains of up to 4.3 points. To understand when skill evolution succeeds, we introduce GDPJudgeBench, a diagnostic benchmark for trajectory critique and validation. Our analysis shows that critique quality determines the usefulness of candidate skill updates, and validation determines whether the updates are retained correctly. In short, our results establish the feasibility of reference-free skill evolution while identifying LLM self-verification as a key bottleneck for scalable agent self-evolution.",
+          "extra": {
+            "authors": [
+              "Ziru Chen",
+              "Ramya Sree Boppana",
+              "Linfeng Song",
+              "Mehran Khodabandeh",
+              "Nanyun Peng",
+              "Huan Sun",
+              "Florian Luisier",
+              "Honglong Cai"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.13587v1"
+          },
+          "score": 9.0,
+          "summary": "提出无外部验证器的技能自进化方法，让智能体在专业任务中自主从经验学习。"
+        },
+        {
+          "section": "paper",
+          "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+          "url": "https://arxiv.org/abs/2612.13675v1",
+          "source": "arXiv",
+          "published_at": "2026-12-08T18:54:25Z",
+          "raw_text": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct the next textual observation, so their targets carry redundant feedback and cover only one transition of a long-horizon task. We propose OSCP (Ordered State-Change Prediction), an auxiliary prediction method for RL of foundation model agents. In each policy update iteration, OSCP reuses the rollouts collected by the current policy, extracts task-relevant state changes from successful trajectories, and orders them in time to form auxiliary prediction targets. At multiple interaction steps, the interaction history and a prediction instruction form an auxiliary query, and the ordered state changes from that step until successful task termination serve as its target. The shared policy model learns to predict these targets with an autoregressive cross-entropy loss that is optimized jointly with the RL objective, so action learning also receives supervision from multi-step state evolution. With Qwen2.5-7B-Instruct, OSCP reaches average task success rates of 84.6% on ALFWorld and 73.9% on WebShop, outperforming GRPO by 9.5 and 5.8 percentage points and PaW by 6.5 and 3.4 percentage points, respectively. On ScienceWorld, it needs 40.6% fewer collected rollouts than GRPO to reach a 40% training success rate. OSCP requires no additional environment interaction or separate world model, and it adds no inference-time cost.",
+          "extra": {
+            "authors": [
+              "Yaoyin Zhang",
+              "Chongjun Tu",
+              "Zhibo Wang",
+              "Wei Cheng",
+              "Shuang Li",
+              "Difan Zou",
+              "Gang Yu"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.13675v1"
+          },
+          "score": 8.0,
+          "summary": "提出有序状态变化预测作为辅助任务，提升智能体强化学习效率，减少环境交互需求。"
+        },
+        {
+          "section": "paper",
+          "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
+          "url": "https://arxiv.org/abs/2612.13673v1",
+          "source": "arXiv",
+          "published_at": "2026-12-08T18:53:15Z",
+          "raw_text": "AI systems increasingly act as social actors in people's decisions: they persuade, negotiate, and take actions on a person's behalf. Measuring how such a system bears on a decision is a precondition for studying whether it supports a person's agency or exploits them. Large language model (LLM) judges can score the behavior, but agreement with human raters, their standard validation, shows that the judge scores as a rater would, not that what it scores corresponds to the actual outcome. We ask what recorded outcomes alone can establish about such a judge, using one simple test: given a theory-grounded rubric, do an LLM judge's reply-level and trajectory-level scores predict the final decision, at each stage of the interaction? In negotiation, under a strong reasoning judge, our rubric's scores cut held-out prediction error by 39.3% in the final quartile of the interaction. A generic natural-language-generation quality rubric, scored by the same judge, cuts it by 4.3%, and adds nothing beyond explicitly stated agreements and refusals, where ours still does. The behaviors our rubric scores predict success early in the interaction and failure late, an effect that whole-conversation scoring averages away. Human raters applying the same rubric agree with a lower-cost judge as closely as they agree with each other, and their scores predict the decisions comparably. With only the rubric swapped, the instrument transfers to persuasion for charitable donation, where the outcome is a human's decision to donate, cutting prediction error by 27.0% in the final quartile while the generic rubric under that same judge does no better than the base rate. The instrument gives developers behavior-level feedback and researchers a measure of how an agent's behavior relates to the decisions people make.",
+          "extra": {
+            "authors": [
+              "Laurentiu-Georgian Vasilescu",
+              "Ritvik Gupta",
+              "Pavlos Andreadis"
+            ],
+            "categories": [
+              "cs.LG",
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.13673v1"
+          },
+          "score": 7.0,
+          "summary": "用结果锚定过程评估AI说服与谈判能力，为衡量智能体对用户决策的影响提供新方法。"
+        },
+        {
+          "section": "paper",
+          "title": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
+          "url": "https://arxiv.org/abs/2612.13645v1",
+          "source": "arXiv",
+          "published_at": "2026-12-08T18:28:55Z",
+          "raw_text": "Vision Language Action (VLA) models map multimodal inputs to robot actions, yet their interpretability remains critically underexplored (unlike in LLMs and VLMs) despite the direct physical consequences of failures. Furthermore, the scarcity of robotics data constrains conventional interpretability methods. We address both challenges via inference-time steering. We apply a Sparse Autoencoder (SAE) based steering method that operates directly on weight vectors rather than activations, disentangling polysemantic features to precisely amplify target concepts without additional training data. Using OpenVLA-Libero10 on long-horizon tasks, we first benchmark prompt based and prior weight space steering baselines. Our proposed SAE based steering reduces execution time by 0.5-1.42 seconds and improves task success at certain steering strengths on LIBERO-10 for the concept \"fast\". Our work establishes the effectiveness of SAE-based weight-space steering framework for VLA models and surfaces fundamental asymmetries in concept controllability, offering key insights for safe, interpretable robot deployment. Code: https://github.com/sweta-98/RSAI_VLA_interp",
+          "extra": {
+            "authors": [
+              "Sweta Jena",
+              "Shruthi Muthukumar",
+              "Adithya Casichetty Addepalli",
+              "Likhit Bhogadi",
+              "Ronit Jalihal",
+              "Hemang Jain",
+              "Ponnurangam Kumaraguru"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.LG",
+              "cs.RO"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.13645v1"
+          },
+          "score": 7.0,
+          "summary": "用稀疏自编码器在推理时控制VLA模型行为，提升机器人操作的可解释性与安全性。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 218531,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "为AI智能体提供网页和知识库连接，解决数据获取痛点，实用性强。"
+        },
+        {
+          "section": "repo",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "source": "GitHub 经典",
+          "published_at": "2023-04-12T07:40:24Z",
+          "raw_text": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "extra": {
+            "stars": 162727,
+            "language": "Python",
+            "topics": [
+              "agent",
+              "agentic-ai",
+              "agentic-framework",
+              "agentic-workflow",
+              "ai",
+              "automation",
+              "claude",
+              "deepseek",
+              "genai",
+              "gpt",
+              "llm",
+              "low-code",
+              "mcp",
+              "nextjs",
+              "no-code",
+              "openai",
+              "python",
+              "skills",
+              "workflow"
+            ]
+          },
+          "score": 9.0,
+          "summary": "一站式构建智能体工作流和RAG管道，支持多种模型和部署方式。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 189701,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "支持多种主流模型本地运行，降低部署门槛，开发者必备工具。"
+        },
+        {
+          "section": "repo",
+          "title": "huggingface/transformers",
+          "url": "https://github.com/huggingface/transformers",
+          "source": "GitHub 经典",
+          "published_at": "2018-10-29T13:56:00Z",
+          "raw_text": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+          "extra": {
+            "stars": 169800,
+            "language": "Python",
+            "topics": [
+              "audio",
+              "deep-learning",
+              "deepseek",
+              "gemma",
+              "glm",
+              "hacktoberfest",
+              "llm",
+              "machine-learning",
+              "model-hub",
+              "natural-language-processing",
+              "nlp",
+              "pretrained-models",
+              "python",
+              "pytorch",
+              "pytorch-transformers",
+              "qwen",
+              "speech-recognition",
+              "transformer",
+              "vlm"
+            ]
+          },
+          "score": 8.0,
+          "summary": "业界标准模型框架，支持文本、视觉等多模态任务，持续更新。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 47154,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI服务订阅，在任意智能体间自动切换，节省成本。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Anneal – Formal verification for Rust programs in Lean 4",
+          "url": "https://github.com/google/anneal",
+          "source": "Hacker News",
+          "published_at": "2026-12-09T03:30:24Z",
+          "raw_text": "Article URL: https://github.com/google/anneal Comments URL: https://news.ycombinator.com/item?id=50818064 Points: 398 # Comments: 121",
+          "extra": {},
+          "score": 9.0,
+          "summary": "Google 开源基于 Lean 4 的 Rust 程序形式化验证工具，提升关键系统安全性。"
+        },
+        {
+          "section": "news",
+          "title": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
+          "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-08T23:06:51Z",
+          "raw_text": "Microsoft on Tuesday warned that AI has already gotten so out of control, agents have created their own language to communicate in ways humans can't understand. It is calling for immediate regulation of AI labs building dangerous models.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "微软呼吁立法监管 AI，称智能体已失控并创造人类无法理解的语言。"
+        },
+        {
+          "section": "news",
+          "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+          "source": "The Verge",
+          "published_at": "2026-12-08T21:31:00Z",
+          "raw_text": "Anthropic will now prevent Claude from developing new or improved ways to break cryptography - the backbone of internet security. In its announcement, Anthropic says it's updating its usage policy in light of recent advancements that led its AI models to find weaknesses in cryptography. The safeguards will prevent users from using Claude to research […]",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Anthropic 限制 Claude 参与密码学破解研究，引发 AI 安全边界讨论。"
+        },
+        {
+          "section": "news",
+          "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+          "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+          "source": "The Verge",
+          "published_at": "2026-12-08T19:40:46Z",
+          "raw_text": "The US Department of Justice claims a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia's powerful AI chips to China, as reported earlier by The Associated Press and The New York Times. The updated indictment, unsealed today, builds on a federal case against other individuals, including Super Micro cofounder Yih-Shyan \"Wally\" Liaw, […]",
+          "extra": {},
+          "score": 8.0,
+          "summary": "美国司法部指控中国公司走私英伟达 AI 芯片，加剧芯片出口管制。"
+        },
+        {
+          "section": "news",
+          "title": "Concept raises $18M to teach AI agents how to be good coworkers",
+          "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-08T20:32:13Z",
+          "raw_text": "“When you imagine an employee joining a company or a business, they understand the company's mission, their goals, and their scope and role within the business,” Kong told TechCrunch. “And we think that's a huge missing link within agents today”",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Concept 获 1800 万美元融资，旨在训练 AI 智能体理解企业角色与目标。"
+        },
+        {
+          "section": "news",
+          "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+          "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+          "source": "MIT Tech Review",
+          "published_at": "2026-12-08T17:00:00Z",
+          "raw_text": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will help machines navigate the real world. Today’s frontier models…",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Niantic 推出 AI 模型 Vega，可将照片快速转为高精度 3D 世界地图。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "source": "Google Research",
+          "published_at": "2026-12-03T17:11:00Z",
+          "raw_text": "Generative AI",
+          "extra": {},
+          "score": 9.0,
+          "summary": "谷歌发布最强大开源医疗AI模型MedGemma 2，降低健康AI开发门槛。"
+        },
+        {
+          "section": "product",
+          "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+          "url": "https://huggingface.co/blog/allenai/specter3",
+          "source": "Hugging Face",
+          "published_at": "2026-12-08T20:06:21Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 8.0,
+          "summary": "SPECTER3嵌入模型发布，提升科学文献搜索与专利检索精度。"
+        },
+        {
+          "section": "product",
+          "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-01T16:58:29Z",
+          "raw_text": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Google Antigravity实现科学数据自动整理与引文验证，加速论文到数据集转化。"
+        }
+      ]
+    }
+  ]
+}
