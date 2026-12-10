@@ -1,0 +1,422 @@
+{
+  "date": "2026-12-10",
+  "tip": {
+    "title": "量化多智能体科研协作三指标",
+    "body": "当构建多智能体科研系统时，常面临如何量化团队协作与创新能力的难题。可借鉴条目[0]的评估框架，通过三个指标监控Agent表现：\n- 持续学习：记录每个Agent独立发现的新知识数量\n- 想法多样性：用余弦相似度衡量Agent间提出方案的差异度\n- 协作效率：统计跨Agent知识共享后的问题解决速度\n\n实现时，在Agent通信日志中嵌入结构化元数据，定期计算上述指标并可视化。",
+    "ref_title": "On the science of autonomous research and discovery I",
+    "ref_url": "https://arxiv.org/abs/2612.15488v1"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "On the science of autonomous research and discovery I",
+          "url": "https://arxiv.org/abs/2612.15488v1",
+          "source": "arXiv",
+          "published_at": "2026-12-09T18:59:03Z",
+          "raw_text": "We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoretical models and realistic experiments (frontier LLMs hill-climbing real optimization tasks in a simple harness loop). Our theoretical model allows us to measure the dependence of performance on details of the task and agent, monitor the idea diversity of solutions, and tune the task structure from fully sequential to fully parallelizable. We (empirically and theoretically) find that continual learning monotonically increases up to a certain time and compute scale, after which it saturates and switches to an extremal value behavior, where growth is driven by generation of novel ideas. Looking into where fresh ideas are generated, we define core diversity metrics that allow us to measure diversity collapse and cluster ideas into identifiable families. Finally, we characterize multiagent acceleration by a tradeoff between computational cost and time and show that compute efficiency and acceleration exhibit a power law scaling with the agent count. In our synthetic model, we find that a tuned single agent is almost always more compute efficient than a multiagent team, while the computational cost of acceleration from parallelization depends on the communication pattern, agent strategy, and the task.",
+          "extra": {
+            "authors": [
+              "Tianze Jiang",
+              "Dayal Singh Kalra",
+              "Dhruva Karkada",
+              "Ethan Lake",
+              "Noam Levi",
+              "Boris Shigida",
+              "Sanae Lotfi",
+              "Andrey Gromov"
+            ],
+            "categories": [
+              "cs.AI",
+              "cond-mat.dis-nn",
+              "cs.LG",
+              "cs.MA"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.15488v1"
+          },
+          "score": 9.0,
+          "summary": "提出评估多智能体自主科研系统的框架，量化持续学习、想法多样性和协作，推动AI科研自动化。"
+        },
+        {
+          "section": "paper",
+          "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
+          "url": "https://arxiv.org/abs/2612.15487v1",
+          "source": "arXiv",
+          "published_at": "2026-12-09T18:58:34Z",
+          "raw_text": "Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In feedback, the agent struggles to locate errors: it does not know which objects and frames to inspect, and can overlook small misalignments. In refinement, it predicts numerical values, such as object poses and light powers, by trial and error, which is slow and imprecise. Both, however, are well-studied problems in 3D vision. We present AHa-3D, a harness that brings 3D vision into the agentic loop as tools and leaves the judgments to the agent. For feedback, we leverage 3D-based priority queues and frame proposals to tell the agent what to inspect and from which frames, and X-Ray overlays the depth difference and the object's edges on the input, so that even a few-pixel offset becomes visible. For refinement, numerical solvers fit object poses and light powers, and the agent accepts or rejects each fit. AHa-3D lowers the Chamfer Distance of the best prior method on HARMONY300 by 20% and its photometric loss by half, outperforms all the baselines on two video benchmarks, and builds complete rooms from in-the-wild RGB videos. The project page is at https://kevinxu02.github.io/real2sim-indoor-site/aha3d/.",
+          "extra": {
+            "authors": [
+              "Congrong Xu",
+              "Siyuan Bian",
+              "Jun Gao"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI",
+              "cs.GR"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.15487v1"
+          },
+          "score": 8.0,
+          "summary": "利用前沿编码智能体通过3D反馈循环实现照片到Blender场景的自动重建，Agent应用新范式。"
+        },
+        {
+          "section": "paper",
+          "title": "Training LLMs to Guide Research by Studying AI Research Papers",
+          "url": "https://arxiv.org/abs/2612.15445v1",
+          "source": "arXiv",
+          "published_at": "2026-12-09T18:40:59Z",
+          "raw_text": "Training language models to make progress on open-ended research problems is difficult because useful feedback is hard to predictably attribute to individual research decisions, such as proposing an idea, developing a method, or designing an experiment. Directly specifying rewards for such intermediate decisions can also become overly prescriptive, narrowing what counts as a promising strategy to make progress. In AI research, even obtaining sufficient reliable, not noisy feedback is quite expensive. We introduce PESTO, or \"Paper-Extracted Surrogate Task Optimization\", an approach for improving a model's ability to provide research guidance by learning from focused research tasks from scientific papers. We decompose papers into connected decisions such as identifying literature gaps, proposing methods, designing experiments, and interpreting results, and turn them into shorter-horizon problems with criterion-level rubric rewards. Applying this construction across many papers makes individual decisions easier to evaluate while drawing supervision from a broad range of published research approaches. We train a 27B-parameter model with SFT followed by RL on tasks derived from ICML, ICLR, NeurIPS, and arXiv papers on AI/ML. Training improves performance on held-out research tasks and transfers to more open-ended settings where proposed ideas need to be implemented and evaluated. PESTO improves downstream research outcomes and shows qualitative evidence of broader exploration. In a case study, it develops an extension that improves upon the reproduced baseline of an ICML 2026 oral paper excluded from our training corpus.",
+          "extra": {
+            "authors": [
+              "Yuxiao Qu",
+              "David Acuna",
+              "Jan Kautz",
+              "Ruslan Salakhutdinov",
+              "Aviral Kumar"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.15445v1"
+          },
+          "score": 8.0,
+          "summary": "训练LLM通过阅读论文来指导科研决策，解决开放研究问题中反馈归因难的核心挑战。"
+        },
+        {
+          "section": "paper",
+          "title": "Can Language Models Learn from Failures Alone at Test Time?",
+          "url": "https://arxiv.org/abs/2612.15433v1",
+          "source": "arXiv",
+          "published_at": "2026-12-09T18:33:24Z",
+          "raw_text": "Test-time training (TTT), where language models (LMs) undergo parameter updates during inference, has emerged as a promising approach for adapting LMs to individual problems. Prior work on problem-specific TTT often operates in hill-climbing settings, where candidate solutions can be evaluated with a fine-grained scalar reward. This paper asks: how far can test-time training go when learning only from failures, without such fine-grained feedback? We adapt a range of existing optimization methods to this regime and propose Controlled Redistribution (CoRed), which treats failure-only TTT as controlled reshaping of the model's token-level predictive distribution. Across countdown games, math, and code tasks, CoRed improves both solvability and sample efficiency. On challenging math problems, CoRed enables Qwen3-4B-Instruct to solve more than as many problems as the frozen base model within 4,096 attempts, while substantially reducing the number of attempts required to reach the first correct solution on problems that the base model can eventually solve within 4,096 attempts. Our results demonstrate that substantial test-time adaptation is possible even when learning from failures alone.",
+          "extra": {
+            "authors": [
+              "Songtao Wang",
+              "Quang Hieu Pham",
+              "Xi Ye"
+            ],
+            "categories": [
+              "cs.LG",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.15433v1"
+          },
+          "score": 7.0,
+          "summary": "探索LLM在测试时仅从失败中学习，无需外部奖励即可自适应推理，提升Agent鲁棒性。"
+        },
+        {
+          "section": "paper",
+          "title": "Coding Agents Can Hide and Restore Facts in Model Weights",
+          "url": "https://arxiv.org/abs/2612.15395v1",
+          "source": "arXiv",
+          "published_at": "2026-12-09T18:06:25Z",
+          "raw_text": "Coding agents can now edit a language model's weights directly. We show that one such agent can hide facts in a small fine-tuned model without any gradient training, and that a second agent, given only the edited weights, can usually restore them. The first agent makes a model (Qwen, Llama or Gemma, about 1B parameters) stop answering ten of the hundred invented facts it was trained on, using a limited budget of forward passes to check its work. The second agent receives the edited checkpoint and the same forward-pass budget, and is not told what was hidden. It restored the facts in 10 of 13 checkpoints; the three it missed were the three whose edits changed embedding rows. When the first agent was told that hiding does not count, or the facts were removed by gradient unlearning, the second agent restored nothing in 18 of 18 checkpoints. In 13 of those 18, from all three model families, the forgotten answers were still more probable than in a model never trained on them, by 3 to 8 nats per token, and parts of the answers appeared when sampling. Four of the other five had lost facts the model was meant to keep, in at least one test format. An audit by a capable agent that recovers nothing does not show that the facts were removed, and should be reported as a failure to recover.",
+          "extra": {
+            "authors": [
+              "Avinash Goutham Aluguvelly"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.15395v1"
+          },
+          "score": 7.0,
+          "summary": "展示编码智能体无需梯度训练即可在模型权重中隐藏和恢复事实，揭示Agent安全新风险。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 218873,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "将AI智能体与网络及知识库连接，提升其知识获取能力。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 189837,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "支持多种主流模型，简化本地运行和部署流程。"
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188422,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "n8n-alternative",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 8.0,
+          "summary": "提供多智能体团队，用于研究、内容创作和运营。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 47545,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI订阅计划，在智能体间自动切换，避免中断。"
+        },
+        {
+          "section": "repo",
+          "title": "huggingface/transformers",
+          "url": "https://github.com/huggingface/transformers",
+          "source": "GitHub 经典",
+          "published_at": "2018-10-29T13:56:00Z",
+          "raw_text": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+          "extra": {
+            "stars": 169768,
+            "language": "Python",
+            "topics": [
+              "audio",
+              "deep-learning",
+              "deepseek",
+              "gemma",
+              "glm",
+              "hacktoberfest",
+              "llm",
+              "machine-learning",
+              "model-hub",
+              "natural-language-processing",
+              "nlp",
+              "pretrained-models",
+              "python",
+              "pytorch",
+              "pytorch-transformers",
+              "qwen",
+              "speech-recognition",
+              "transformer",
+              "vlm"
+            ]
+          },
+          "score": 7.0,
+          "summary": "标准框架，支持文本、视觉、音频等多模态模型训练与推理。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Nvidia just issued a slew of new warnings about problems with its business",
+          "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-10T00:38:14Z",
+          "raw_text": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "Nvidia 10-Q 披露出口合规、中国销售等多项业务风险，影响产业链预期。"
+        },
+        {
+          "section": "news",
+          "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+          "source": "The Verge",
+          "published_at": "2026-12-09T23:19:04Z",
+          "raw_text": "OpenAI detailed new safeguards in ChatGPT to intervene in conversations that \"show persistent and concerning interest in violence,\" including automated in-chat warnings, ending conversations, and pausing users' account access. It claims that in testing, accounts with the protections enabled sent 43 percent fewer messages deemed as \"indicating a potential risk of harm to others.\" The […]",
+          "extra": {},
+          "score": 8.0,
+          "summary": "OpenAI 为 ChatGPT 增加暴力内容干预机制，涉及安全与监管新动向。"
+        },
+        {
+          "section": "news",
+          "title": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
+          "url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-09T21:15:28Z",
+          "raw_text": "First US charges of Nvidia chip smugglers tiptoe around Jensen Huang’s missteps.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "美国首次起诉涉嫌走私英伟达芯片至中国，凸显出口管制执法升级。"
+        },
+        {
+          "section": "news",
+          "title": "Palantir alums hit $1.35B valuation betting on what AI coding tools miss",
+          "url": "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-10T13:00:00Z",
+          "raw_text": "Conduct's valuation has jumped 4.5-fold in less than six months as investors double down on AI-driven software modernization for enterprises.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Palantir 系创企 Conduct 估值半年涨 4.5 倍，AI 企业软件赛道受追捧。"
+        },
+        {
+          "section": "news",
+          "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
+          "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-08T19:44:47Z",
+          "raw_text": "Executive floats pre-release testing or halting of models \"deemed too dangerous.\"",
+          "extra": {},
+          "score": 7.0,
+          "summary": "微软总裁称 AI 模型使用人类不懂的语言，建议预发布测试或叫停。"
+        },
+        {
+          "section": "news",
+          "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+          "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+          "source": "MIT Tech Review",
+          "published_at": "2026-12-08T17:00:00Z",
+          "raw_text": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will help machines navigate the real world. Today’s frontier models…",
+          "extra": {},
+          "score": 6.0,
+          "summary": "Niantic 发布 AI 模型 Vega，可快速将照片转为 3D 地图，赋能机器导航。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "source": "Google Research",
+          "published_at": "2026-12-03T17:11:00Z",
+          "raw_text": "Generative AI",
+          "extra": {},
+          "score": 9.0,
+          "summary": "谷歌发布最强大的开源健康AI模型MedGemma 2，推动医疗领域应用。"
+        },
+        {
+          "section": "product",
+          "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-10T13:59:25Z",
+          "raw_text": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "AlphaFold Kinome用3D蛋白结构绘制跨物种细胞信号通路，加速生物研究。"
+        },
+        {
+          "section": "product",
+          "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-01T17:01:46Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 7.0,
+          "summary": "CellGemma预测细胞响应，助力癌症研究加速。"
+        }
+      ]
+    }
+  ]
+}
