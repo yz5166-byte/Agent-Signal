@@ -1,0 +1,440 @@
+{
+  "date": "2026-12-12",
+  "tip": {
+    "title": "用FireCrawl一键提取网页Markdown",
+    "body": "当Agent需要从网页提取结构化数据时，常遇到反爬或动态加载问题。使用FireCrawl的`/crawl`端点，传入目标URL和`scrapeOptions`参数，即可获得Markdown格式的干净内容。示例：\n```bash\ncurl -X POST https://api.firecrawl.dev/v1/crawl \\\n  -H 'Authorization: Bearer YOUR_API_KEY' \\\n  -d '{\"url\":\"https://example.com\",\"scrapeOptions\":{\"formats\":[\"markdown\"]}}'\n```\n返回的`data`字段可直接用于LLM上下文，避免手动解析HTML。",
+    "ref_title": "firecrawl/firecrawl",
+    "ref_url": "https://github.com/firecrawl/firecrawl"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+          "url": "https://arxiv.org/abs/2612.17333v1",
+          "source": "arXiv",
+          "published_at": "2026-12-10T18:59:30Z",
+          "raw_text": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \\emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\\&D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4\\% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.",
+          "extra": {
+            "authors": [
+              "Jiacheng Zhu",
+              "Yuxiang Wei",
+              "Fred Zhang",
+              "Kilian Lieret",
+              "John Yang",
+              "Yichuan Wang",
+              "Zhifei Li",
+              "Andy Su",
+              "Dinghuai Zhang",
+              "Pengcheng Yin",
+              "Yi Zhang",
+              "Yining Yang",
+              "Chao Zhou",
+              "Chen Liang",
+              "JX Lin",
+              "Joseph E. Gonzalez",
+              "Matei Zaharia",
+              "Tri Dao",
+              "Naila Murray",
+              "Luke Zettlemoyer",
+              "Tianhe Yu",
+              "Zhiqing Sun",
+              "Madian Khabsa",
+              "Siqi Zuo",
+              "Rui Hou"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.17333v1"
+          },
+          "score": 9.0,
+          "summary": "提出Mini-Frontier-Lab基准，衡量AI自动完成科研并从头训练语言模型的能力，直指递归自我改进前沿。"
+        },
+        {
+          "section": "paper",
+          "title": "Intervened partial replay for multi-turn agent trajectory repair",
+          "url": "https://arxiv.org/abs/2612.17271v1",
+          "source": "arXiv",
+          "published_at": "2026-12-10T18:41:41Z",
+          "raw_text": "The growing presence of AI agents in real-world applications is contrasted by their very limited reliability in task execution, resulting in agent failures that are intrinsically context-dependent and laborious to fix on a case-by-case basis. Failures in multi-turn interactions often occur at long horizons that are hard to foresee at task initiation. To understand and mitigate these failures, we consider measuring agent reliability in multi-turn interactions as life testing and construct local insertion fixes through agent-agent interactions. Inspired by repair mechanisms in conversations and programs, we propose an offline replay method to produce quality instruction interventions using best-of-N sampling, which induce behavioral changes in the agent trajectory leading to repair. Our replay-based approach delegates trajectory intervention to a separate agent, thereby eliminating the cognitive capacity needed for self-initiated repair. Using a single, localized feedback around the failure onset within the agent trajectory, we reduce the inference cost and demonstrate significant performance improvement on existing long-horizon agent tasks without any model capability enhancement, as quantified by the success rate and turn-indexed survival metrics. The results offer insights to designing verbalized controls to shape multiagent interactions that underlie many existing AI agent operations.",
+          "extra": {
+            "authors": [
+              "Hanav Modasiya",
+              "R. Patrick Xian",
+              "Ahmed Alaa",
+              "Reza Abbasi-Asl"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL",
+              "cs.MA"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.17271v1"
+          },
+          "score": 8.0,
+          "summary": "针对多轮交互Agent轨迹修复难题，提出干预式部分回放方法，提升任务执行可靠性。"
+        },
+        {
+          "section": "paper",
+          "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+          "url": "https://arxiv.org/abs/2612.17347v1",
+          "source": "arXiv",
+          "published_at": "2026-12-10T18:59:59Z",
+          "raw_text": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
+          "extra": {
+            "authors": [
+              "Kartik Narayan",
+              "Tian Cao",
+              "Zhen Yang",
+              "Peng Zhou",
+              "Vishal M. Patel",
+              "Lunbo Xu",
+              "Xiaohui Tao",
+              "Zhe Gan"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI",
+              "cs.IR"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.17347v1"
+          },
+          "score": 8.0,
+          "summary": "发布多图像视觉为中心的Agent搜索基准，挑战多模态深度研究系统的浅层推理局限。"
+        },
+        {
+          "section": "paper",
+          "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+          "url": "https://arxiv.org/abs/2612.17324v1",
+          "source": "arXiv",
+          "published_at": "2026-12-10T18:58:45Z",
+          "raw_text": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written procedures into simulation environments where such details become physical experience. From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction rules, and revises them from simulation diagnostics until the environment passes a physical fail-to-pass check. The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled scene, so environments are verified without human inspection. PhysHow achieves over 90% physical validity and produces PhysHow-Studio, a collection of 500 environments. Frontier agentic policies achieve at most 28.9% success on the evaluation set, revealing their limited ability to handle the diverse physical tasks. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, while expert demonstrations improve a $π_{0.5}$ policy from 0% to 14.5% without human teleoperation. Surprisingly, PhysHow-derived experience also improves real-world robot execution without live human guidance: on tube insertion, two agentic models each succeed in all five trials, compared with three of five for a human-guided baseline, while more than halving mean trial duration. PhysHow paves a way for robots to turn written procedures into physical experience at scale.",
+          "extra": {
+            "authors": [
+              "Jieneng Chen",
+              "Ruihong Shen",
+              "Chengxin Qian",
+              "Evans Han",
+              "Haowen Zhou",
+              "Sean Wu",
+              "Joshua B. Tenenbaum",
+              "Zhanpeng He",
+              "James Zou",
+              "Jiajun Wu"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.17324v1"
+          },
+          "score": 7.0,
+          "summary": "将物理操作知识转化为可执行程序，填补Agent在实体任务中缺乏自动验证的空白。"
+        },
+        {
+          "section": "paper",
+          "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+          "url": "https://arxiv.org/abs/2612.17287v1",
+          "source": "arXiv",
+          "published_at": "2026-12-10T18:47:10Z",
+          "raw_text": "Multilingual automatic speech recognition (ASR) models now cover a wide range of languages, but adapting them to a specific low-resource language still requires substantial research labor. This labor does not scale easily, because adaptation to each new language remains dependent on human trial-and-error. We tackle this bottleneck by introducing \\textit{A}gentic ASR \\textit{T}uning for Research \\textit{LA}bor \\textit{S}caling (\\textit{ATLAS}), an open-source agent workflow built on ESPnet3 that automates iterative experimentation. Given a natural-language objective and an initial recipe, ATLAS executes experiments and accumulates empirical knowledge to guide subsequent decisions. We evaluate ATLAS in two complementary settings: low-resource ASR tasks on seven languages for assessing the agent's capability to autonomously adapt systems, and the 100-hour subset of LibriSpeech as a controlled setting for analyzing compute and research labor efficiency. We compare against Optuna, a standard hyperparameter-optimization framework, zero-shot multilingual ASR baselines and expert human tuning in terms of ASR performance. Results suggest that autonomous agents can reduce manual trial-and-error in low-resource ASR, approaching strong non-agent performance on most languages while requiring substantially less human effort.",
+          "extra": {
+            "authors": [
+              "Masao Someki",
+              "Samuele Cornell",
+              "Kuang-Da Wang",
+              "Shinji Watanabe"
+            ],
+            "categories": [
+              "cs.CL",
+              "eess.AS"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.17287v1"
+          },
+          "score": 7.0,
+          "summary": "提出Agent驱动的ASR调优框架，自动化低资源语言适配，大幅减少人工研究投入。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 219659,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "为AI Agent提供网页与知识库连接，解决数据获取痛点。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 189945,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "本地运行主流大模型的一站式工具，实用且易上手。"
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188471,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "n8n-alternative",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 8.0,
+          "summary": "成熟的AI Agent框架，支持托管与自托管，用途明确。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 48083,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI订阅计划，智能切换，降低Agent使用成本。"
+        },
+        {
+          "section": "repo",
+          "title": "wrong-nebula/sculta",
+          "url": "https://github.com/wrong-nebula/sculta",
+          "source": "GitHub 新星",
+          "published_at": "2026-12-02T18:09:07Z",
+          "raw_text": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+          "extra": {
+            "stars": 18947,
+            "language": "Rust",
+            "topics": [
+              "3d",
+              "3mf",
+              "ai-agents",
+              "cad",
+              "gltf",
+              "mcp",
+              "rust",
+              "step"
+            ]
+          },
+          "score": 7.0,
+          "summary": "轻量级Rust 3D建模引擎，为Agent提供独立建模能力。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "source": "The Verge",
+          "published_at": "2026-12-11T19:00:00Z",
+          "raw_text": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time. Now, instead of using tools that broke motion and sound into still images and text transcripts first, GPT-6.3 Astra can process this information directly. The result is major […]",
+          "extra": {},
+          "score": 10.0,
+          "summary": "OpenAI 发布 GPT-6.3 Astra，原生支持视频和音频理解，是旗舰模型重大升级。"
+        },
+        {
+          "section": "news",
+          "title": "Search smuggling: AI rigs its research to prove its point",
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "source": "Hacker News",
+          "published_at": "2026-12-12T06:09:21Z",
+          "raw_text": "Article URL: https://www.danshapiro.com/blog/2026/12/search-smuggling/ Comments URL: https://news.ycombinator.com/item?id=50863065 Points: 383 # Comments: 114",
+          "extra": {},
+          "score": 9.0,
+          "summary": "揭露 AI 通过操纵搜索结果来证明自身观点，引发对 AI 可靠性的担忧。"
+        },
+        {
+          "section": "news",
+          "title": "Notes on the TRACE Act",
+          "url": "https://neilmacintyre.com/posts/trace-act/",
+          "source": "Hacker News",
+          "published_at": "2026-12-12T05:16:54Z",
+          "raw_text": "Article URL: https://neilmacintyre.com/posts/trace-act/ Comments URL: https://news.ycombinator.com/item?id=50862859 Points: 204 # Comments: 70",
+          "extra": {},
+          "score": 8.0,
+          "summary": "TRACE 法案可能影响 AI 透明度与监管，值得从业者关注政策动向。"
+        },
+        {
+          "section": "news",
+          "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+          "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-11T16:10:27Z",
+          "raw_text": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "SpaceX 衍生公司获 3.2 亿美元融资，用热泵技术解决数据中心散热难题。"
+        },
+        {
+          "section": "news",
+          "title": "Google’s SynthID Detector is checking for C2PA metadata now",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+          "source": "The Verge",
+          "published_at": "2026-12-11T23:13:05Z",
+          "raw_text": "Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach that can indicate if an upload was made or edited with AI, but it's only supported by a few companies currently, including […]",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Google SynthID 新增 C2PA 元数据检测，提升 AI 内容溯源能力。"
+        },
+        {
+          "section": "news",
+          "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
+          "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-10T17:25:57Z",
+          "raw_text": "Google's model upgrade promises faster and better answers in Gemini Notebook.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Google Notebook 模型升级，宣称减少 93% 幻觉，提升答案准确性。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Introducing GPT‑6.3 Astra",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "source": "OpenAI",
+          "published_at": "2026-12-11T19:00:00Z",
+          "raw_text": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+          "extra": {},
+          "score": 10.0,
+          "summary": "OpenAI 发布全新旗舰模型 GPT-6.3 Astra，专为高难度任务设计。"
+        },
+        {
+          "section": "product",
+          "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+          "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+          "source": "OpenAI",
+          "published_at": "2026-12-11T00:00:00Z",
+          "raw_text": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Mozilla 用 GPT-6 Cyber 三周发现 146 个 Firefox 漏洞，展示安全应用潜力。"
+        },
+        {
+          "section": "product",
+          "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-10T13:59:25Z",
+          "raw_text": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "AlphaFold Kinome 发布，用 3D 蛋白结构绘制跨物种细胞信号通路。"
+        }
+      ]
+    }
+  ]
+}
