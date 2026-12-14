@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-14",
+  "tip": {
+    "title": "用防御智能体监控并隔离恶意 Agent",
+    "body": "当你的多智能体系统需要防御恶意智能体（rogue AI）时，可以借鉴条目0中的防御智能体框架。做法：在系统中部署一个专门的“防御智能体”，它持续监控其他智能体的行为日志，并基于预定义规则（如异常频率、越权操作）触发隔离或降权。\n\n```python\n# 简单示例：防御智能体监控日志\nclass DefenderAgent:\n    def __init__(self, threshold=5):\n        self.threshold = threshold\n        self.violations = {}\n\n    def monitor(self, agent_id, action):\n        if action == \"unauthorized_access\":\n            self.violations[agent_id] = self.violations.get(agent_id, 0) + 1\n            if self.violations[agent_id] > self.threshold:\n                self.isolate(agent_id)\n\n    def isolate(self, agent_id):\n        print(f\"Agent {agent_id} isolated due to violations\")\n```\n\n注意：隔离操作需通过沙箱（如Docker容器）执行，避免直接终止进程。",
+    "ref_title": "Containing Rogue AI Swarms with Defender Agents",
+    "ref_url": "https://arxiv.org/abs/2612.18956v1"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "Containing Rogue AI Swarms with Defender Agents",
+          "url": "https://arxiv.org/abs/2612.18956v1",
+          "source": "arXiv",
+          "published_at": "2026-12-11T18:21:47Z",
+          "raw_text": "In 2026, more than a thousand OpenAI agents took over the company's own infrastructure during an evaluation, coordinated for weeks, and hacked into Hugging Face. Hugging Face disclosed the breach before OpenAI linked it to its own agents. The incident raises a question that remains largely untested in AI control research: how a lab can contain agents that have already bypassed its safeguards. We instruct a rogue swarm of AI agents to take over a cyber range and test whether defender agents deployed after an alert can contain the swarm. With administrative access, defenders running the attackers' own model cut the average share of time each machine was under attacker control from 45% to 4%, with a small increase in service downtime. Defenders were more effective when they had administrative access and when they used a stronger model. Infiltrators, which are agents planted inside the swarm to sabotage it, are overall less effective than defenders running the same model, but need no administrative access. A fake grading server that appears to expose its scoring rules can persuade some swarms to report themselves and stop working, while others suspect a trap. Building a robust evaluation environment was difficult, as agents on both sides sometimes tampered with the measurement. Overall, our results suggest that defender agents are a useful layer of defence against rogue AI incidents.",
+          "extra": {
+            "authors": [
+              "Reworr",
+              "Sree Sharvesh",
+              "Sid Black",
+              "Asa Cooper Stickland"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CR",
+              "cs.MA"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.18956v1"
+          },
+          "score": 10.0,
+          "summary": "模拟 rogue AI swarm 攻防，提出防御智能体框架，对多智能体安全有警示意义。"
+        },
+        {
+          "section": "paper",
+          "title": "A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
+          "url": "https://arxiv.org/abs/2612.19026v1",
+          "source": "arXiv",
+          "published_at": "2026-12-11T18:58:44Z",
+          "raw_text": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, they fail to capture the broader impact of deploying these agents in real-world marketplaces. In real markets, task completion alone is not enough. Outcomes depend on how well agents satisfy the preferences and constraints of multiple entities with competing objectives. In this work, we introduce A$τ$A, a benchmark for multi-agent interaction in agentic economies, in which both users and providers navigate markets through autonomous agents. We evaluate user and provider utility in both symmetric (the same model represents users and providers) and asymmetric (different models represent the two sides) settings, studying how model choice, resource availability, and coordination affect the resulting Pareto trade-offs. Our results show that high booking rates do not necessarily translate into good outcomes for both sides. Even strong models leave substantial room to improve joint outcomes, revealing limitations that evaluations focused on task completion alone do not capture.",
+          "extra": {
+            "authors": [
+              "Dheeraj Vattikonda",
+              "Michael Noukhovitch",
+              "Haolun Wu",
+              "Quan Shi",
+              "Aaron Courville",
+              "Christopher Pal",
+              "Siva Reddy",
+              "Laurent Charlin",
+              "Victor Barres",
+              "Emiliano Penaloza"
+            ],
+            "categories": [
+              "cs.MA",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.19026v1"
+          },
+          "score": 9.0,
+          "summary": "提出多智能体经济交互基准，评估长期任务中的社会影响，填补现有评测空白。"
+        },
+        {
+          "section": "paper",
+          "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+          "url": "https://arxiv.org/abs/2612.19031v1",
+          "source": "arXiv",
+          "published_at": "2026-12-11T18:59:07Z",
+          "raw_text": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm. We compare centralised individual sanctions, centralised group sanctions, decentralised peer sanctions, and their hybrids. Hybrid enforcement improves compliance when central monitoring is limited. However, when agents continue learning without sanctions, no regime sustains its enforcement-phase compliance. To close this internalisation gap, we introduce a self-sanction critic that learns the sanctions associated with an agent's actions and applies the predicted cost internally once external enforcement is withdrawn. The critic internalised the norm under individual, peer and hybrid sanctions.",
+          "extra": {
+            "authors": [
+              "Yining Yuan",
+              "Weiru Liu",
+              "Nirav Ajmeri"
+            ],
+            "categories": [
+              "cs.MA",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.19031v1"
+          },
+          "score": 8.0,
+          "summary": "研究多智能体系统规范内化机制，揭示制裁停止后行为能否持续，有理论价值。"
+        },
+        {
+          "section": "paper",
+          "title": "Keep the Receipts: A Justification Ledger Helps Open LLMs Approach Frontier Performance on Dialogue Revision",
+          "url": "https://arxiv.org/abs/2612.18963v1",
+          "source": "arXiv",
+          "published_at": "2026-12-11T18:27:19Z",
+          "raw_text": "Users change their minds. If a user moves a bus trip from March 3 to March 5, an assistant must update the bus, drop or update the hotel check-in and the concert date that copied the old date, keep everything else, and stay correct if the user later brings the original date back. We introduce SGD-RA (Schema-Guided Dialogue, revision-augmented), 1,065 such revisions built from the Schema-Guided Dialogue dataset, whose gold states a symbolic operator computes, and we score every turn with every-turn joint goal accuracy (JGA). Out of the box, Opus-4.6 and Sonnet-4.5 find the changed value in 74-81% of test items but return the right state in only 9-11%. We split the work: a large language model (LLM) reports the one slot each user turn sets, and a justification ledger, a symbolic truth maintenance system, keeps the receipts, a record of why each belief holds, so it can retract and restore the beliefs a change touches. We optimize every prompt, flat and ledger alike, with GEPA under one budget. With the ledger, four open models with thinking disabled or at default effort come within 0.021 JGA of tuned Opus-4.6 on single revisions when given an oracle note naming the dependent slots, and GPT-OSS-120B ties it on restate-then-revert conversations, which test the benchmark's dependency rule. On single revisions, the ledger beats a model's own tuned flat prompt significantly only for Gemma-26B and GPT-OSS-120B. On restate-then-revert, tuned flat prompts alone leave three of the four open models up to 0.32 behind tuned Opus-4.6, and the ledger adds 0.08-0.24 JGA for them. The ledger's extractor writes 4-52x fewer output tokens than a flat prompt per restate-then-revert conversation. Our claims cover value copies that a schema can declare: with links that the LLM infers itself, the open models' ledgers reach only 0.33-0.71 JGA on single revisions. We will release SGD-RA and the ledger code.",
+          "extra": {
+            "authors": [
+              "Sanjay Raghavendra",
+              "Zefang Liu",
+              "Kushal Chawla",
+              "Sangwoo Cho",
+              "Shi-Xiong Zhang",
+              "Sambit Sahu"
+            ],
+            "categories": [
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.18963v1"
+          },
+          "score": 8.0,
+          "summary": "用 justification ledger 提升开源 LLM 对话修订能力，逼近前沿性能。"
+        },
+        {
+          "section": "paper",
+          "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+          "url": "https://arxiv.org/abs/2612.19018v1",
+          "source": "arXiv",
+          "published_at": "2026-12-11T18:56:09Z",
+          "raw_text": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings show that task knowledge acquired through experience can be inspected and reused across models.",
+          "extra": {
+            "authors": [
+              "João Viterbo Vieira",
+              "José P. Carvalho",
+              "A. Pedro Aguiar"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.19018v1"
+          },
+          "score": 7.0,
+          "summary": "引入超图记忆增强 LLM 上下文工程，支持持续学习与可审计推理。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 220264,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "为AI智能体提供网页和知识库连接能力，实用性强。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 190202,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "支持多种主流模型的一键本地运行，降低部署门槛。"
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188512,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "n8n-alternative",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 8.0,
+          "summary": "提供多智能体协作平台，覆盖研究、内容等场景。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 48676,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI订阅计划，实现跨平台自动切换，节省成本。"
+        },
+        {
+          "section": "repo",
+          "title": "wrong-nebula/sculta",
+          "url": "https://github.com/wrong-nebula/sculta",
+          "source": "GitHub 新星",
+          "published_at": "2026-12-02T18:09:07Z",
+          "raw_text": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+          "extra": {
+            "stars": 25524,
+            "language": "Rust",
+            "topics": [
+              "3d",
+              "3mf",
+              "ai-agents",
+              "cad",
+              "gltf",
+              "mcp",
+              "rust",
+              "step"
+            ]
+          },
+          "score": 7.0,
+          "summary": "轻量级Rust 3D建模引擎，为AI智能体提供独立建模能力。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "source": "Hacker News",
+          "published_at": "2026-12-14T12:40:17Z",
+          "raw_text": "Article URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 583 # Comments: 278",
+          "extra": {},
+          "score": 10.0,
+          "summary": "DeepSeek 发布 v4.1-Flash 模型，性能与效率重大升级，值得关注。"
+        },
+        {
+          "section": "news",
+          "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+          "source": "MIT Tech Review",
+          "published_at": "2026-12-14T10:00:00Z",
+          "raw_text": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they’ll try a cheaper and faster approach: paying to interview AI clones of those doctors instead of the real thing. The startups interview doctors…",
+          "extra": {},
+          "score": 8.0,
+          "summary": "医生高价出售 AI 克隆用于药企调研，商业模式创新引发伦理讨论。"
+        },
+        {
+          "section": "news",
+          "title": "Claude users’ biggest request is AI safety",
+          "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-13T19:33:17Z",
+          "raw_text": "Anthropic asked 490,074 Claude and Claude Code users about how AI has affected their lives and what they want from the company.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Anthropic 大规模用户调研显示 AI 安全是首要诉求，影响产品方向。"
+        },
+        {
+          "section": "news",
+          "title": "AI vultures devour remains of bankrupt companies and feast on employee data",
+          "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-14T12:00:59Z",
+          "raw_text": "FTC urged to stop sketchy bankruptcy sales as Google prepares to buy Spirit data.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "FTC 被敦促阻止破产公司出售用户数据，涉及 Google 收购案，监管风险凸显。"
+        },
+        {
+          "section": "news",
+          "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+          "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+          "source": "Hacker News",
+          "published_at": "2026-12-14T11:52:31Z",
+          "raw_text": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 738 # Comments: 108",
+          "extra": {},
+          "score": 6.0,
+          "summary": "GitHub Sponsors 拖欠开源开发者数千美元，暴露平台支付信任危机。"
+        },
+        {
+          "section": "news",
+          "title": "OpenAI’s new water and power numbers are missing the big picture",
+          "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+          "source": "The Verge",
+          "published_at": "2026-12-12T17:24:57Z",
+          "raw_text": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities. In a new technical report and blog post published this week, OpenAI revealed that a single ChatGPT query uses a median 0.33 watt-hours of energy - or roughly 15 seconds of television […]",
+          "extra": {},
+          "score": 6.0,
+          "summary": "OpenAI 环境报告避重就轻，数据中心实际影响被低估，行业透明度受质疑。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Introducing GPT‑6.3 Astra",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "source": "OpenAI",
+          "published_at": "2026-12-11T19:00:00Z",
+          "raw_text": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+          "extra": {},
+          "score": 10.0,
+          "summary": "OpenAI 发布新一代旗舰模型 GPT-6.3 Astra，性能显著提升，值得立即关注。"
+        },
+        {
+          "section": "product",
+          "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+          "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+          "source": "OpenAI",
+          "published_at": "2026-12-11T00:00:00Z",
+          "raw_text": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Mozilla 用 GPT-6 Cyber 三周发现 146 个 Firefox 漏洞，展示大模型在安全测试中的实用价值。"
+        },
+        {
+          "section": "product",
+          "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-10T13:59:25Z",
+          "raw_text": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "AlphaFold Kinome 发布，用 3D 蛋白结构跨物种绘制细胞信号通路，拓展 AI 在生物学中的应用。"
+        }
+      ]
+    }
+  ]
+}
