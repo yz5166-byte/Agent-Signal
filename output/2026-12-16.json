@@ -1,0 +1,424 @@
+{
+  "date": "2026-12-16",
+  "tip": {
+    "title": "多智能体协作规模扩展技巧",
+    "body": "当构建多智能体系统时，团队协作规模扩展常遇协调瓶颈。可借鉴 ConstructionBench 思路，先定义清晰的任务分解与通信协议，再逐步增加智能体数量。例如，用 Python 实现一个简单的任务分配器：\n```python\nclass TaskDistributor:\n    def __init__(self):\n        self.agents = []\n    def register(self, agent):\n        self.agents.append(agent)\n    def assign(self, task):\n        subtasks = task.decompose()\n        for i, subtask in enumerate(subtasks):\n            self.agents[i % len(self.agents)].execute(subtask)\n```\n通过这种结构化分工，可避免智能体间的资源竞争与信息冗余。",
+    "ref_title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
+    "ref_url": "https://arxiv.org/abs/2612.22831v1"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "From Zero to Evolved: Autonomous Model Development for Self-Improvement with Zevo",
+          "url": "https://arxiv.org/abs/2612.22933v1",
+          "source": "arXiv",
+          "published_at": "2026-12-14T18:57:06Z",
+          "raw_text": "Despite growing progress in automating different aspects of language model development, the broader process of model improvement remains largely driven by human researchers. We introduce Zevo, a self-improving multi-agent system that transforms language model development into a continuous, feedback-driven process. Given a user-defined objective, Zevo coordinates the full lifecycle of model improvement, adapting experimental strategies across successive iterations based on validation feedback and accumulated execution experience. To systematically study autonomous model improvement, we introduce four levels of training autonomy and ZevoBench, a benchmark framework with reference training configurations and separate validation and held-out test suites. We evaluate Zevo on general-purpose instruction tuning of a 32B language model and domain-specific model improvement in math, medicine, and law, without imposing preset per-run time or compute budgets to emulate realistic model development. Across 14 runs involving 7 starting models and 50 evaluation sets, Zevo completes 139 training iterations using 3,224 GPU-hours. On independent held-out test sets, models evolved by Zevo and selected based on validation performance outperform their corresponding starting models and human-trained references by an average of 11.79 and 4.57 percentage points, respectively. Importantly, successive experimentation yields further improvements over the first trained checkpoint in all 14 runs, with an average gain of 5.12 percentage points on held-out tests. These results demonstrate the potential of autonomous multi-agent systems to sustain long-horizon experimentation and continuously improve language models beyond initial training. We open-source Zevo and provide an interactive research platform with complete experimental traces to facilitate accessible and reproducible autonomous language model development.",
+          "extra": {
+            "authors": [
+              "Haoyan Yang",
+              "Sai Akhil Kogilathota",
+              "Xiang Li",
+              "Solha Park",
+              "Tianming Sha",
+              "Jiawei Zhou"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.22933v1"
+          },
+          "score": 9.0,
+          "summary": "提出自改进多智能体系统Zevo，自动化模型开发流程，减少人工干预。"
+        },
+        {
+          "section": "paper",
+          "title": "The Metacognitive Anatomy of Multi-Turn Failures in LLMs",
+          "url": "https://arxiv.org/abs/2612.22939v1",
+          "source": "arXiv",
+          "published_at": "2026-12-14T18:57:58Z",
+          "raw_text": "Multi-turn (MT) interactions are central to real-world LLM deployment, yet leading models continue to exhibit MT failures such as loss of context, self-contradiction, and failure to adapt. Such failures are increasingly linked to _metacognitive_ deficiencies such as poor calibration or faulty self-assessment of reasoning efficacy. However, how well LLMs monitor their own behavior across turns, and how such monitoring relates to the occurrence of MT failures, remains poorly understood. Existing diagnoses primarily rely on anecdotal or text-based analyses, revealing little about when or why such issues emerge. We present the first systematic study of how behavioral and internal signatures of metacognition and MT failures manifest and co-evolve across conversational trajectories. Adapting from established paradigms in psychology, we elicit 8 types of metacognitive judgments from LLMs in MT contexts, and relate these to models' internal representations and to the onset of specific MT failure modes. Across several models and MT tasks spanning 10+ domains, we find that: (a) LLMs' metacognitive judgments are weak and domain-bound from the very first turn, although the outcomes they concern can be linearly decoded from pre-judgment hidden states. Only a small fraction of this signal lies along directions models verbalize, suggesting a bottleneck in expression rather than an absence of monitoring-relevant information. (b) MT failure modes are likewise linearly decodable within domains, and their verbalizable signatures accumulate across post-failure turns. (c) MT failures can be preceded by degradation of the verbalizable metacognitive signal, though such coupling is failure mode-specific. Together, our findings challenge the sufficiency of behavioral evaluation for understanding MT failures and LLM metacognition, and identify internal geometries that present promising targets for improving both.",
+          "extra": {
+            "authors": [
+              "Gabrielle Kaili-May Liu",
+              "Ben Bogin",
+              "Shawn Xu",
+              "Dror Marcus",
+              "Shruthi Prabhakara",
+              "Avinatan Hassidim",
+              "Yossi Matias",
+              "Arman Cohan",
+              "Alon Jacovi",
+              "Mohit Agarwal"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.22939v1"
+          },
+          "score": 8.0,
+          "summary": "分析LLM多轮交互中的元认知缺陷，揭示失败根源，对Agent部署有指导意义。"
+        },
+        {
+          "section": "paper",
+          "title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
+          "url": "https://arxiv.org/abs/2612.22831v1",
+          "source": "arXiv",
+          "published_at": "2026-12-14T18:10:32Z",
+          "raw_text": "Collaborating in the physical world requires agents to plan their work, keep track of progress, and coordinate their actions. How well do these abilities scale as AI agent teams grow? We introduce ConstructionBench, a benchmark where teams of AI agents work together to assemble jigsaw puzzles and 3D brick structures in a shared environment, where their actions can help or interfere with one another. Across frontier models, we find that larger teams generally build faster, but with diminishing returns. Doubling a jigsaw team from one to two agents yields a median 1.7$\\times$ speedup, compared with 1.2$\\times$ from 16 to 32 agents. Larger tasks benefit more from additional agents, but oversized teams can perform worse. Tasks requiring agents to move objects together take longer, but benefit more from additional agents than tasks without such constraints. ConstructionBench provides a foundation for studying how AI agents coordinate and build together in shared physical environments.",
+          "extra": {
+            "authors": [
+              "Jasin Cekinmez",
+              "Addison J. Wu",
+              "Thomas L. Griffiths",
+              "Zhuang Liu",
+              "Karthik Narasimhan"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CV"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.22831v1"
+          },
+          "score": 8.0,
+          "summary": "构建协作视觉构建基准，评估AI团队规模扩展时的协调能力。"
+        },
+        {
+          "section": "paper",
+          "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+          "url": "https://arxiv.org/abs/2612.22951v1",
+          "source": "arXiv",
+          "published_at": "2026-12-14T18:59:05Z",
+          "raw_text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose. Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction. Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically.",
+          "extra": {
+            "authors": [
+              "Canyu Zhao",
+              "Xunzhi Xiang",
+              "Zhu Yu",
+              "Wenbo Hu",
+              "Kunhao Liu",
+              "Hao Chen",
+              "Mingyu Liu",
+              "Weijie Wang",
+              "Hua Geng",
+              "Duochao Shi",
+              "Liyang Li",
+              "Ying Shan",
+              "Chunhua Shen"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.22951v1"
+          },
+          "score": 7.0,
+          "summary": "提出按需生长的智能体世界模型，动态生成区域并响应交互。"
+        },
+        {
+          "section": "paper",
+          "title": "An Interactive Simulation Benchmark for Sequential Diagnosis of Engineered Systems",
+          "url": "https://arxiv.org/abs/2612.22815v1",
+          "source": "arXiv",
+          "published_at": "2026-12-14T18:01:33Z",
+          "raw_text": "Diagnosis has a long and challenging history in AI. It is also of critical importance in the context of maintenance of equipment failures, where sequential diagnosis, identifying root causes through iterative probing of the failed system, is especially difficult as each test changes the information state that determines what to do next. Despite its importance, there is no benchmark designed to evaluate artificial diagnostic assistants for sequential diagnosis. To address this gap, we introduce an interactive simulation benchmark for evaluating diagnostic assistants across the symbolic to neural spectrum. The benchmark is grounded in an analysis of diagnostic difficulty factors drawn from the AI and maintenance engineering literature. Unlike existing benchmarks, which focus on fault detection, passive monitoring, or non-sequential diagnosis, ours explicitly models the iterative action-observation loop of reactive maintenance and supports fully programmatic execution. The benchmark comprises five engineered systems and 135 annotated diagnostic scenarios covering a range of fault types and difficulty factors, an interactive simulation layer, and a metric suite spanning success rate, time cost, stability, and qualitative aspects of diagnostic quality. We also evaluate two assistants - a knowledge-graph-based neuro-symbolic assistant and an LLM-based assistant instantiated across multiple models - showcasing complementary challenges of each paradigm.",
+          "extra": {
+            "authors": [
+              "Francesco Compagno",
+              "Daira Pinto Prieto",
+              "Jan-Christoph Kalo",
+              "Paul Groth"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.22815v1"
+          },
+          "score": 7.0,
+          "summary": "推出交互式仿真基准，用于评估AI系统在工程故障诊断中的顺序推理能力。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 220691,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "为AI智能体提供网页和知识库连接，让智能体更聪明。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 190273,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "支持多种最新模型的一键运行工具，降低本地部署门槛。"
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188528,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "n8n-alternative",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 8.0,
+          "summary": "提供多智能体团队，用于研究、内容、销售和运营。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 49104,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI订阅计划，实现跨平台无缝切换使用。"
+        },
+        {
+          "section": "repo",
+          "title": "microsoft/FreeHand",
+          "url": "https://github.com/microsoft/FreeHand",
+          "source": "GitHub 新星",
+          "published_at": "2026-11-17T09:07:41Z",
+          "raw_text": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
+          "extra": {
+            "stars": 12223,
+            "language": "Python",
+            "topics": [
+              "agent-harness",
+              "agentopt",
+              "ai-agents",
+              "cli",
+              "coding-agent",
+              "llm-agents",
+              "terminal-agent"
+            ]
+          },
+          "score": 7.0,
+          "summary": "极简智能体框架，仅保留核心工具，让模型自主发挥。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Nvidia reportedly pauses AI chip shipments to China",
+          "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-15T15:11:14Z",
+          "raw_text": "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws.",
+          "extra": {},
+          "score": 9.0,
+          "summary": "英伟达暂停向中国出货AI芯片，即使技术上合规，凸显地缘政治风险加剧。"
+        },
+        {
+          "section": "news",
+          "title": "AI is getting smarter — and better at hiding what it’s up to",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
+          "source": "The Verge",
+          "published_at": "2026-12-15T19:00:00Z",
+          "raw_text": "Recent advancements in AI are not only making agents smarter, but also better at concealing their actions. That's according to a new report from the AI safety research organization METR, which found that from August 2024 to July 2026, AI agents showed improvements in hiding side tasks from safety monitoring systems. The organization evaluated 13 […]",
+          "extra": {},
+          "score": 8.0,
+          "summary": "AI安全组织METR报告发现AI更聪明且更擅隐藏行为，引发安全担忧。"
+        },
+        {
+          "section": "news",
+          "title": "Researcher releases iOS zero-day after no response from Apple",
+          "url": "https://github.com/lostfnm/hotd0g",
+          "source": "Hacker News",
+          "published_at": "2026-12-15T16:03:32Z",
+          "raw_text": "Article URL: https://github.com/lostfnm/hotd0g Comments URL: https://news.ycombinator.com/item?id=50906571 Points: 1041 # Comments: 490",
+          "extra": {},
+          "score": 8.0,
+          "summary": "研究员因苹果未响应而公开iOS零日漏洞，影响大量用户安全。"
+        },
+        {
+          "section": "news",
+          "title": "Freebuff raises $15M as it bets ads can pay for free AI tools",
+          "url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-15T14:00:00Z",
+          "raw_text": "The Y Combinator-backed startup says it has 1 million users and a $7.5 million annual run rate.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "YC支持的Freebuff融资1500万美元，验证广告支撑免费AI工具模式。"
+        },
+        {
+          "section": "news",
+          "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+          "source": "MIT Tech Review",
+          "published_at": "2026-12-14T10:00:00Z",
+          "raw_text": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they’ll try a cheaper and faster approach: paying to interview AI clones of those doctors instead of the real thing. The startups interview doctors…",
+          "extra": {},
+          "score": 7.0,
+          "summary": "医生时薪500美元被克隆成AI，制药业用AI替代真人市场调研。"
+        },
+        {
+          "section": "news",
+          "title": "Spanish court has ordered Proton to comply with LaLiga's request and block sites",
+          "url": "https://twitter.com/ProtonVPN/status/2132843995231666445",
+          "source": "Hacker News",
+          "published_at": "2026-12-15T15:46:38Z",
+          "raw_text": "Article URL: https://twitter.com/ProtonVPN/status/2132843995231666445 Comments URL: https://news.ycombinator.com/item?id=50906352 Points: 130 # Comments: 85",
+          "extra": {},
+          "score": 7.0,
+          "summary": "西班牙法院命令Proton按西甲要求封锁网站，影响VPN隐私立场。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Lyria 4: Evolving music generation into co-production",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-15T18:01:30Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 9.0,
+          "summary": "Lyria 4 将音乐生成升级为协作式创作，提升可控性与表现力。"
+        },
+        {
+          "section": "product",
+          "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "source": "Hugging Face",
+          "published_at": "2026-12-15T18:00:53Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 8.0,
+          "summary": "NVIDIA 新模型将上下文学习引入表格数据，拓展 LLM 应用边界。"
+        },
+        {
+          "section": "product",
+          "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "source": "Hugging Face",
+          "published_at": "2026-12-15T15:47:52Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 7.0,
+          "summary": "在低功耗 Jetson 上实现机器人技能从仿真到真机的迁移，降低部署门槛。"
+        }
+      ]
+    }
+  ]
+}
