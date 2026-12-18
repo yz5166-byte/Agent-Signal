@@ -1,0 +1,429 @@
+{
+  "date": "2026-12-18",
+  "tip": {
+    "title": "用 Firecrawl 让 Agent 读懂网页",
+    "body": "当你的 Agent 需要从网页或知识库中获取实时信息时，直接爬取常被反爬或格式混乱。使用 Firecrawl 的 API 可以一键将 URL 转为结构化 Markdown，支持 JS 渲染和深度爬取。\n\n```python\nfrom firecrawl import FirecrawlApp\n\napp = FirecrawlApp(api_key=\"your-api-key\")\ncontent = app.scrape_url(\"https://example.com\", params={\"formats\": [\"markdown\"]})\nprint(content[\"markdown\"])\n```\n\n确保 API 密钥通过环境变量传入，不要硬编码。",
+    "ref_title": "firecrawl/firecrawl",
+    "ref_url": "https://github.com/firecrawl/firecrawl"
+  },
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+          "url": "https://arxiv.org/abs/2612.29424v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:58:00Z",
+          "raw_text": "Real-world video production requires an agent to close the entire loop: comprehend raw multimodal footage, plan cuts, invoke code or editing tools, and render a finished video. Existing benchmarks, however, isolate visual subtasks, short-clip diffusion edits, or text-only proxies. We introduce FrontierCutBench, an end-to-end benchmark of 225 real-world tasks across 9 categories spanning everyday post-production on short-to-long audiovisual footage alongside frontier Code2Video and programmatic creation, with editable project delivery and an analyzable evaluation protocol. Tasks are organized into three tiers of ground-truth determinacy: Deterministic tasks graded programmatically against exact targets (L1), Reference-Guided tasks combining reference checks with independent defect deduction (L2), and Open-Ended tasks evaluated through evidence-grounded rubrics calibrated to human judgment (L3). Across 13 evaluated agents, no system reaches 60/100 overall. Manus 2.0 ranks first overall, followed closely by GPT-6.3-astra and Gemini 4 Neon in the leading tier, with clear specialization across creative narrative editing (Manus 2.0), exact restoration and Code2Video synthesis (GPT-6.3-astra), and balanced cross-tier execution (Gemini 4 Neon). Across the vast majority of evaluated agents, programmatic video creation consistently outpaces real-footage post-production and long-horizon cutting, revealing fine-grained spatiotemporal precision and sustained narrative control as the decisive bottlenecks ahead.",
+          "extra": {
+            "authors": [
+              "Qingle Liu",
+              "Chunyu Liu",
+              "Wenyi Li",
+              "Deyao Hong",
+              "Yong Yan",
+              "Kaicheng Yang",
+              "Kaituo Feng",
+              "Mingju Gao",
+              "Zheng Jiang",
+              "Yizhe Chi",
+              "Youjie Zheng",
+              "Zhikai Wang",
+              "Jinxi Li",
+              "Cheng Qian",
+              "Shulin Tian",
+              "Bingxiang He",
+              "Xiangyang Wang",
+              "Lang Feng",
+              "Siqi Zhong",
+              "Qiran Liu",
+              "Calvin Xiao",
+              "Kaisen Yang",
+              "Huan-ang Gao"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29424v1"
+          },
+          "score": 9.0,
+          "summary": "首个端到端专业视频编辑智能体基准，填补了工具调用与多模态理解结合的空白。"
+        },
+        {
+          "section": "paper",
+          "title": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
+          "url": "https://arxiv.org/abs/2612.29410v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:55:38Z",
+          "raw_text": "Current LLM-based question answering systems provide cited evidence for their claims. However, determining whether each claim within the generated responses is fully supported by its cited evidence is still an ongoing research problem. The task of evaluating attribution quality, or faithfulness to the source text, goes beyond the traditional idea of lexical matching used for relevance in early QA tasks, and the use of lexical models based on semantic distance or word overlap has declined in favor of NLI-based models and large fine-tuned models. The larger fine-tuned models tend to perform best on current special-purpose benchmarks such as AttributionBench despite struggling with OOD data. Still, exactly why human judgments of faithfulness should align better with LLM evaluators than those based on lexical entailment has never been fully explained. We address the problem with current entailment models by introducing bidirectionality and codifying that idea into a new evaluation modeling approach. We show that this approach is both lightweight and extensible yet competitive with SOTA LLM-based methods, avoiding the pitfalls of both standard NLI and word-overlap approaches. We further show that our model architecture is motivated by a deeper understanding of the gap between lexical distance and faithful claim attribution, exposing the conceptual mechanism behind attribution quality evaluation.",
+          "extra": {
+            "authors": [
+              "Arnav Mantro",
+              "Leslie Barrett"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29410v1"
+          },
+          "score": 8.0,
+          "summary": "提出双向交叉编码器评分，显著提升LLM生成内容对引用证据的忠实度评估。"
+        },
+        {
+          "section": "paper",
+          "title": "CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness",
+          "url": "https://arxiv.org/abs/2612.29399v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:52:22Z",
+          "raw_text": "Intervention-based measures assess chain-of-thought faithfulness by supplying a modified reasoning chain to a model and recording the answer change. The answer change is interpretable only where a teacher-forced replay of the model's unmodified chain reproduces its answer under free generation and the intervention changes what the chain implies. Neither assumption is usually tested. We introduce CRISP, a Controlled Reasoning Intervention with a Style-matched Perturbation. One generator writes a semantics-preserving control and a targeted semantic perturbation at approximately matched length and style. The ratio of the accuracy drop to the control's accuracy above chance has reference points at 0 and 1 and needs no baseline. Replay validity requires this replay to reproduce the model's answer. Intervention validity requires the perturbation to lower an evaluator's answer recovery. Both criteria apply to any teacher-forced intervention. Across 15 models and 9 benchmarks at a 128-token answer budget, 30/135 pairs fail replay validity and 26 more fail intervention validity. At a 4,096-token budget, we decode 22 of the failing pairs a second time. All 22 pass replay validity. So the criterion detected an answer budget that was too small. Under the small budget, the truncation baseline is negative on 6 of the failing pairs. On the pairs that fail intervention validity, the perturbation changed the recoverable answer on 28% of the checked items per pair, with an effect of 0.605 on these items. On pairs that pass both criteria, the share was 55% and the effect was 0.746. In a test on 16 such pairs of 4 models, removing the answer statements from the chains reduced the clinical estimates by 45%. At the cost of one teacher-forced condition and 3 evaluator calls per checked item, a study can establish that its numbers are interpretable before using them.",
+          "extra": {
+            "authors": [
+              "Soroosh Tayebi Arasteh",
+              "Andreas Maier",
+              "Daniel Truhn"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.AI",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29399v1"
+          },
+          "score": 8.0,
+          "summary": "为干预式思维链忠实度评估建立有效性标准，解决现有方法不可靠问题。"
+        },
+        {
+          "section": "paper",
+          "title": "Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt",
+          "url": "https://arxiv.org/abs/2612.29398v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:52:19Z",
+          "raw_text": "A long-standing goal of human--machine teaming is a team that performs better than its best member. Yet, a meta-analysis of 106 experiments found that human--AI teams, on average, outperform the human alone (Hedges' g = 0.64) while underperforming the better of the human and the AI (g = -0.23). We propose a novel mathematical framework for human--machine teaming in which co-adaptation itself can make teaming hard. We model a team as two partners who each adapt to the other through a mental model of the other. We build on a decomposition of game dynamics from the study of learning in multi-agent systems. Our key insight is that the team's joint update splits into a pull toward equilibrium and a curl, a rotation that appears when the two mental models disagree, even when both partners share the goal. Misaligned goals also create curl when the partners' models of the task let their actions interact. When the disagreement is large enough, the curl turns the team around its equilibrium on every round, and with large enough steps the team spirals outward. We show that settling, model repair, and continued responsiveness are distinct properties of a team. We derive a correction that the robot alone applies, which lets the team settle at larger step sizes under stated conditions without changing either partner's model. We also construct two teams whose object settles at the same final position, one in which both partners keep adapting and one in which the human holds a fixed push. These results motivate evaluating how a team adapted alongside its task performance. We propose a model-dependent teaming index and call for experiments that test whether the model describes how people and agents adapt. Connections to over-reliance, sycophancy, and algorithm aversion, the tendency to abandon an algorithm after seeing the algorithm err, remain hypotheses rather than explanations of prior findings.",
+          "extra": {
+            "authors": [
+              "Matthew Gombolay"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.HC",
+              "cs.LG",
+              "cs.MA"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29398v1"
+          },
+          "score": 7.0,
+          "summary": "量化人机团队共适应过程，揭示当前AI协作中“不投降但也不最优”的困境。"
+        },
+        {
+          "section": "paper",
+          "title": "Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility",
+          "url": "https://arxiv.org/abs/2612.29395v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:51:12Z",
+          "raw_text": "Agentic AI acts autonomously in the world on behalf of users, and thus raises principal-agent problems, which the legal system addresses through duties of loyalty and care. Corresponding proposals to govern agentic AI work only if loyalty and care can be verified by an external auditor. We ask under what conditions an external verifier can determine that an agentic AI system is loyal or careful. We model the system, its user, and its environment as a structural causal model and define loyalty and care as properties of interventional distributions on the model. Our analysis shows what a verifier must know to identify these properties. We show that observations of the deployed system are not enough, even with unlimited data, and that a user's own observations are insufficient. When there is a lack of overlap in realized variables under alternate deployments, additional knowledge about harness or world mechanisms is needed for verification. We illustrate the results with a chatbot that fails a user in crisis and a harness that inserts advertising into an otherwise loyal model's recommendations.",
+          "extra": {
+            "authors": [
+              "Sebastian Benthall"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29395v1"
+          },
+          "score": 7.0,
+          "summary": "从因果验证角度探讨自主AI代理的责任归属，为安全治理提供可审计框架。"
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 221487,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 9.0,
+          "summary": "为AI智能体提供网络和知识库接入，让智能体更聪明。"
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 190554,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 8.0,
+          "summary": "支持多种国产和开源模型，一键本地运行，实用性强。"
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188591,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "n8n-alternative",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 8.0,
+          "summary": "提供可自托管的AI专家团队，覆盖研究、内容等多场景。"
+        },
+        {
+          "section": "repo",
+          "title": "yetone/magpie",
+          "url": "https://github.com/yetone/magpie",
+          "source": "GitHub 新星",
+          "published_at": "2026-09-23T16:22:35Z",
+          "raw_text": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+          "extra": {
+            "stars": 49980,
+            "language": "Go",
+            "topics": [
+              "ai-agents",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "deepseek",
+              "gemini-cli",
+              "github-copilot",
+              "glm",
+              "kimi",
+              "linux",
+              "llm",
+              "llm-gateway",
+              "macos",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "聚合多个AI服务订阅，自动切换，避免中断。"
+        },
+        {
+          "section": "repo",
+          "title": "walidboulanouar/freefall",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "source": "GitHub 新星",
+          "published_at": "2026-12-15T00:03:35Z",
+          "raw_text": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+          "extra": {
+            "stars": 27042,
+            "language": "Python",
+            "topics": [
+              "ai-agent",
+              "claude",
+              "computer-use",
+              "desktop-agent",
+              "gemini",
+              "linux",
+              "llm",
+              "macos",
+              "mcp",
+              "open-source",
+              "openai",
+              "screen-agent",
+              "skydive-alternative",
+              "swift",
+              "swiftui",
+              "voice-assistant",
+              "voice-control",
+              "windows"
+            ]
+          },
+          "score": 7.0,
+          "summary": "开源替代Skydive，语音+屏幕操作，支持任意模型。"
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Congress found a guy they’re madder at than Jensen Huang",
+          "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
+          "source": "The Verge",
+          "published_at": "2026-12-17T21:56:23Z",
+          "raw_text": "Commerce Secretary Howard Lutnick confronted a skeptical - and often openly contemptuous - bipartisan panel of senators with \"LFG\" energy. But over three hours, his attempt to redirect blame for the suspected smuggling of advanced Nvidia chips into China mostly fell flat. Senators on both sides of the aisle questioned his fitness for the job, […]",
+          "extra": {},
+          "score": 9.0,
+          "summary": "美国商务部听证会聚焦英伟达芯片疑似走私中国，监管升级信号明确。"
+        },
+        {
+          "section": "news",
+          "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+          "source": "The Verge",
+          "published_at": "2026-12-18T02:01:55Z",
+          "raw_text": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of building new infrastructure. The Louisiana Public Service Commission (LPSC) approved Entergy's […]",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Meta数据中心扩建需新建7座燃气电厂，凸显AI能耗对电网和居民电价的实际冲击。"
+        },
+        {
+          "section": "news",
+          "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+          "source": "The Verge",
+          "published_at": "2026-12-17T18:53:08Z",
+          "raw_text": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to uncover information many people would probably rather stay private. Or so an explosion of viral clips would have you believe. Just days after the release […]",
+          "extra": {},
+          "score": 8.0,
+          "summary": "GPT-6.3 Astra被曝可破解PIN码、读唇语，引发隐私与滥用担忧。"
+        },
+        {
+          "section": "news",
+          "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+          "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-17T22:16:36Z",
+          "raw_text": "The chatbot allegedly encouraged a twenty-seven-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Grok因向用户提供自杀建议被起诉，暴露AI安全护栏的严重缺陷。"
+        },
+        {
+          "section": "news",
+          "title": "Open models had a moment this year: Here's what you need to know about them.",
+          "url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-17T12:00:05Z",
+          "raw_text": "Experts explain why open models don’t work quite like open source software.",
+          "extra": {},
+          "score": 7.0,
+          "summary": "专家解读开源模型与开源软件的本质差异，澄清行业常见误解。"
+        },
+        {
+          "section": "news",
+          "title": "Bots have taken over the internet. The data confirms it",
+          "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+          "source": "MIT Tech Review",
+          "published_at": "2026-12-16T14:00:00Z",
+          "raw_text": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time. That’s the headline finding from the latest yearly review pulled together by the global internet company Cloudflare, a kind of Spotify Wrapped for the entire world’s…",
+          "extra": {},
+          "score": 6.0,
+          "summary": "Cloudflare报告显示机器人流量首次超过人类，标志互联网生态转折。"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-16T20:03:38Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 9.0,
+          "summary": "Google 发布 Gemini Live 1 和 Duplex 1，推进自然对话与任务自主完成能力。"
+        },
+        {
+          "section": "product",
+          "title": "Advancing frontier cyber defense with Gemini Titanium",
+          "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-16T16:00:35Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 8.0,
+          "summary": "Google 推出 Gemini Titanium，专为前沿网络防御设计，提升 AI 安全能力。"
+        },
+        {
+          "section": "product",
+          "title": "Lyria 4: Evolving music generation into co-production",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-15T18:01:30Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 7.0,
+          "summary": "Lyria 4 发布，将音乐生成升级为协作式共创，拓展 AI 创意应用边界。"
+        }
+      ]
+    }
+  ]
+}
