@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-19",
+  "tip": {},
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError",
+    "Hacker News 抓取失败：HTTPStatusError",
+    "前沿论文 摘要失败：OpenAIInvalidRequestError",
+    "开源项目 摘要失败：OpenAIInvalidRequestError",
+    "行业新闻 摘要失败：OpenAIInvalidRequestError",
+    "产品发布 摘要失败：OpenAIInvalidRequestError",
+    "技巧生成失败：OpenAIInvalidRequestError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+          "url": "https://arxiv.org/abs/2612.29450v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:59:59Z",
+          "raw_text": "Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale. In this work, we present a systematic study of post-hoc dimensionality reduction methods across multiple modern embedding backbones, compression ratios, and downstream tasks. As an additional contribution, we introduce GeoPres, a simple and flexible dimensionality reduction method that explicitly preserves spatial geometry in the form of a linear map directly trained to preserve pairwise distances. Our experiments yield both coarse and fine-grained empirical profiles of different post-hoc dimensionality reductions, highlighting their tradeoffs, and shedding light on which tasks are overall more favorable to compressed embeddings. Specifically, we find that our simple method statistically significantly outperforms the others, on average, including in comparisons against more costly and complex non-post-hoc methods. Overall, our study allows to derive practical recommendations for selecting efficient post-hoc dimensionality reduction techniques in text embedding models.",
+          "extra": {
+            "authors": [
+              "Konstantinos Kalyfommatos",
+              "Andrianos Michail",
+              "Marius Huber",
+              "Bill Psomas",
+              "Simon Clematide",
+              "Juri Opitz"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.IR"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29450v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+          "url": "https://arxiv.org/abs/2612.29444v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:59:57Z",
+          "raw_text": "Video world models require many expensive neural evaluations along their sampling trajectories. Caching skips some of them, but each approximate output alters the subsequent trajectory, and its error is unobservable precisely when the evaluation is skipped. We introduce the Defect-Adaptive Reanchoring Controller (DARC), a training-free method that uses every fresh evaluation twice: as an anchor for predicting complete model outputs, and as feedback on the forecast it replaces. DARC predicts outputs from recent anchors using latent-state and timestep geometry, calibrates this predictor from pre-call forecast errors, and reanchors once accumulated exposure indicates that further prediction is unreliable. It adds no neural evaluation on skipped steps and leaves the native schedule and solver unchanged. Its routing signal tracks the reuse error more closely than those of prior caches (Spearman $ρ{=}0.95$ against each method's own error, versus at most $0.50$, and $0.61$ against a common error, versus at most $0.36$). Across four world-model families and seven benchmarks, DARC is faster and more energy-efficient than prior caches on every family, reaching 2.4-3.0$\\times$ end-to-end speedup with 59-70\\% lower energy on the edge-class Jetson AGX Thor and up to 3.8$\\times$ across five GPU platforms, with near-reference quality. When all caches are tuned to the same speed, DARC stays closest to the unaccelerated model on all seven benchmarks.",
+          "extra": {
+            "authors": [
+              "Umair Nawaz",
+              "Ufaq Khan",
+              "Abdelrahman M. Shaker",
+              "Muhammad Haris Khan",
+              "Salman Khan",
+              "Fahad Shahbaz Khan"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29444v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "Joint Discrete Diffusion",
+          "url": "https://arxiv.org/abs/2612.29437v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:59:35Z",
+          "raw_text": "Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution. We introduce joint discrete diffusion (JoDD), which adds a small linear-chain conditional random field (CRF) head to a frozen diffusion backbone to model the joint distribution over missing tokens with exact full-vocabulary normalization, marginalization, and sampling. Two ideas make this work in practice: a low-rank contextual parameterization of the pairwise transitions that adds little overhead, and a reveal-all objective that scores all missing tokens at once. Standard small-reveal ELBO training rarely reveals neighboring tokens together and therefore weakly supervises token dependence; reveal-all training removes this bottleneck and lets a single head work on any denoising budget. Across four frozen backbones (iLLaDA, Dream, MDLM, and Duo), a single $\\sim$100k-parameter head outperforms native decoding in half the steps ($1.9\\times$ throughput) and matched token entropy. From human text-arena evaluations on iLLaDA, reviewers strongly prefer JoDD over both a $1.7\\times$ slower finetuned model and other joint approaches. Finally, a single cross-domain shared head extends these gains to math and code, matching finetuned accuracy roughly $1.2\\times$ faster --- tasks where sampling multiple tokens per step is inherently difficult.",
+          "extra": {
+            "authors": [
+              "Andreas Bjerregaard",
+              "Ole Winther"
+            ],
+            "categories": [
+              "cs.LG",
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29437v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+          "url": "https://arxiv.org/abs/2612.29424v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:58:00Z",
+          "raw_text": "Real-world video production requires an agent to close the entire loop: comprehend raw multimodal footage, plan cuts, invoke code or editing tools, and render a finished video. Existing benchmarks, however, isolate visual subtasks, short-clip diffusion edits, or text-only proxies. We introduce FrontierCutBench, an end-to-end benchmark of 225 real-world tasks across 9 categories spanning everyday post-production on short-to-long audiovisual footage alongside frontier Code2Video and programmatic creation, with editable project delivery and an analyzable evaluation protocol. Tasks are organized into three tiers of ground-truth determinacy: Deterministic tasks graded programmatically against exact targets (L1), Reference-Guided tasks combining reference checks with independent defect deduction (L2), and Open-Ended tasks evaluated through evidence-grounded rubrics calibrated to human judgment (L3). Across 13 evaluated agents, no system reaches 60/100 overall. Manus 2.0 ranks first overall, followed closely by GPT-6.3-astra and Gemini 4 Neon in the leading tier, with clear specialization across creative narrative editing (Manus 2.0), exact restoration and Code2Video synthesis (GPT-6.3-astra), and balanced cross-tier execution (Gemini 4 Neon). Across the vast majority of evaluated agents, programmatic video creation consistently outpaces real-footage post-production and long-horizon cutting, revealing fine-grained spatiotemporal precision and sustained narrative control as the decisive bottlenecks ahead.",
+          "extra": {
+            "authors": [
+              "Qingle Liu",
+              "Chunyu Liu",
+              "Wenyi Li",
+              "Deyao Hong",
+              "Yong Yan",
+              "Kaicheng Yang",
+              "Kaituo Feng",
+              "Mingju Gao",
+              "Zheng Jiang",
+              "Yizhe Chi",
+              "Youjie Zheng",
+              "Zhikai Wang",
+              "Jinxi Li",
+              "Cheng Qian",
+              "Shulin Tian",
+              "Bingxiang He",
+              "Xiangyang Wang",
+              "Lang Feng",
+              "Siqi Zhong",
+              "Qiran Liu",
+              "Calvin Xiao",
+              "Kaisen Yang",
+              "Huan-ang Gao"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29424v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding",
+          "url": "https://arxiv.org/abs/2612.29421v1",
+          "source": "arXiv",
+          "published_at": "2026-12-17T18:57:40Z",
+          "raw_text": "Most 3D point cloud encoders split a point cloud into tokens with fixed geometric priors, such as voxel grids or farthest point sampling, so the number of tokens in a region depends on its size rather than the complexity of its content. In this work, we study how the choice of tokens affects self-supervised learning of 3D scene representations. We propose ATOM (Adaptive TOkens for Masked autoencoders), which learns tokens that adapt to the scene content without labels. A lightweight model learns to predict masked points from their surroundings, and token boundaries are placed where its predictions change, so large uniform surfaces are partitioned into few tokens while detailed regions are split into many. We train a masked autoencoder using independent voxel masking to prevent masked tokens from leaking positional information. We achieve competitive performance on segmentation, visual grounding, and question answering, matching or outperforming other MAE and adaptive tokenization methods while requiring fewer GFLOPs and tokens than existing methods. At its most accurate setting, ATOM uses 5.5x fewer tokens and 5.7x fewer GFLOPs than Volt-B on ScanNet. 3D encoders can thus use far fewer tokens when the tokens follow the scene content.",
+          "extra": {
+            "authors": [
+              "Tommaso Galliena",
+              "Austin T. Wang",
+              "Angel X. Chang"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.29421v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "affaan-m/ECC",
+          "url": "https://github.com/affaan-m/ECC",
+          "source": "GitHub 经典",
+          "published_at": "2026-01-18T00:51:51Z",
+          "raw_text": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+          "extra": {
+            "stars": 324772,
+            "language": "JavaScript",
+            "topics": [
+              "ai-agents",
+              "anthropic",
+              "claude",
+              "claude-code",
+              "developer-tools",
+              "llm",
+              "mcp",
+              "productivity"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "NousResearch/hermes-agent",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "source": "GitHub 经典",
+          "published_at": "2025-07-22T22:22:28Z",
+          "raw_text": "The agent that grows with you",
+          "extra": {
+            "stars": 274335,
+            "language": "Python",
+            "topics": [
+              "ai",
+              "ai-agent",
+              "ai-agents",
+              "anthropic",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "hermes",
+              "hermes-agent",
+              "llm",
+              "nous-research",
+              "openai"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 221768,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "DietrichGebert/ponytail",
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "source": "GitHub 经典",
+          "published_at": "2026-06-12T00:52:37Z",
+          "raw_text": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+          "extra": {
+            "stars": 216152,
+            "language": "JavaScript",
+            "topics": [
+              "agent-skills",
+              "ai-agents",
+              "claude",
+              "claude-code",
+              "claude-code-plugin",
+              "cursor-rules",
+              "developer-tools",
+              "llm",
+              "prompt-engineering",
+              "yagni"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 190665,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+          "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-18T23:43:27Z",
+          "raw_text": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "ChatGPT’s Skydive voice control is now on Windows",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+          "source": "The Verge",
+          "published_at": "2026-12-18T23:04:08Z",
+          "raw_text": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive access to more affordable ChatGPT plans, at least temporarily; the feature initially launched for Pro plans (which start at […]",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
+          "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+          "source": "The Verge",
+          "published_at": "2026-12-18T22:37:33Z",
+          "raw_text": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC) and the Department of Justice (DOJ) issued a policy statement about these \"reverse acquihires\" saying that the deals still need to be reported […]",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+          "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-18T22:19:44Z",
+          "raw_text": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Mom sues Google, says Gemini urged teen daughter to run away",
+          "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-18T21:59:31Z",
+          "raw_text": "Lawsuit: Chatbot called parents “emotional vampires,” told girl to “secure your freedom.”",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+          "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-18T20:48:26Z",
+          "raw_text": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+          "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+          "source": "Google Research",
+          "published_at": "2026-12-18T22:05:00Z",
+          "raw_text": "Machine Intelligence",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "product",
+          "title": "Mathematical proof discovery with Gemini",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+          "source": "Google Research",
+          "published_at": "2026-12-18T19:40:00Z",
+          "raw_text": "Algorithms & Theory",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "product",
+          "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+          "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+          "source": "Google Research",
+          "published_at": "2026-12-18T16:53:57Z",
+          "raw_text": "Health & Bioscience",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    }
+  ]
+}
