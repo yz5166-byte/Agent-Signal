@@ -1,0 +1,404 @@
+{
+  "date": "2026-12-22",
+  "tip": {},
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError",
+    "前沿论文 摘要失败：OpenAIInvalidRequestError",
+    "开源项目 摘要失败：OpenAIInvalidRequestError",
+    "行业新闻 摘要失败：OpenAIInvalidRequestError",
+    "产品发布 摘要失败：OpenAIInvalidRequestError",
+    "技巧生成失败：OpenAIInvalidRequestError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "ORACLE: Offline Reinforcement Learning for Agentic RAG with Cost-Aware Lyapunov Control in Education",
+          "url": "https://arxiv.org/abs/2612.34804v1",
+          "source": "arXiv",
+          "published_at": "2026-12-21T13:47:39Z",
+          "raw_text": "Operators of agentic retrieval-augmented generation (RAG) tutors need to set an average serving-cost target per query, yet reinforcement-learning controllers for agentic RAG take no such target. We introduce ORACLE (Offline RL for Agentic RAG with Cost-aware Lyapunov control in Education), which updates a Lagrangian cost weight from overrun across queries at deployment through a Lyapunov queue. Trained offline with implicit Q-learning on a classroom tutor's logs from roughly 1,500 undergraduates, one checkpoint per seed keeps the five-seed mean held-out cost below five budgets from 500 to 1,300 units. Without the update, a matched weight-conditioned policy with a multiplier calibrated on training queries overruns 600 and 700 by 9% on a later-term, student-disjoint split, and a safety margin chosen on one shift overruns another, while the update holds both budgets. Tighter budgets are overrun where the logs rarely answer early; adding early answers lowers the lowest cost from 398 to 314 units. At 700 ORACLE needs 40% less measured serving time than the strongest cost-blind baseline, with audited completeness 1.3 points lower and 6.7 lower at 450. At 600 and 700 the GPT-4o judge used as its reward scores it 0.18 above a per-budget cost-tuned Search-R1 at lower cost.",
+          "extra": {
+            "authors": [
+              "Hyojun Ahn",
+              "Emily Jimin Roh",
+              "Hyowoon Seo",
+              "Buru Chang",
+              "Soyi Jung",
+              "Joongheon Kim"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.34804v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "Conditional Gains from Large Language Model Responses in Estimating Depressive Symptoms among Older Adults",
+          "url": "https://arxiv.org/abs/2612.34799v1",
+          "source": "arXiv",
+          "published_at": "2026-12-21T13:46:03Z",
+          "raw_text": "As populations age, understanding how depressive symptoms vary across demographic subgroups is increasingly important for public health planning, yet collecting sufficient survey data remains costly and time-consuming. We examined whether and under what conditions large language model (LLM)-generated responses are useful as predictors in survey-based estimation. Using a large health survey of older adults in Korea, we generated PHQ-9 responses from individual demographic and health profiles and evaluated models fitted to repeatedly drawn survey samples against distributions observed in the full dataset. Despite substantial biases in generated responses, their use as predictors reduced estimation errors, although the magnitude of these reductions varied across estimation methods and diminished with increasing sample size. When fitted to the observed responses of 200 sampled respondents, a model using LLM-derived predictors yielded 26.6\\% lower mean absolute error in prevalence estimation than an established survey estimation method fitted to the same respondents. Providing individual-level health information to LLMs reduced prevalence estimation errors by 25.9\\% compared with using demographic information alone. When only demographic attributes were available, modeling them directly sometimes yielded more accurate estimates. Similar patterns emerged in two additional surveys involving a different screening instrument and a different country.",
+          "extra": {
+            "authors": [
+              "Namwoo Kim",
+              "Yoonjin Yoon"
+            ],
+            "categories": [
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.34799v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "Compositional Diffusion with Maximal-Noise Transitions for Long-Horizon Planning",
+          "url": "https://arxiv.org/abs/2612.34797v1",
+          "source": "arXiv",
+          "published_at": "2026-12-21T13:42:48Z",
+          "raw_text": "Compositional diffusion planners generate long-horizon trajectories by composing short local plans that are denoised jointly and kept consistent on their overlaps. However, when local plan distributions are multimodal, averaging incompatible local modes can produce infeasible composed plans. We attribute the persistence of mode-averaging to the predicted noise direction retained in the sampling transition. To address this challenge, we propose Maximal-Noise Compositional Diffusion (MaxCD), a training-free method that modifies sampling transitions on the overlaps. MaxCD constructs the next noisy state from the denoised estimate and fresh Gaussian noise, removing the predicted noise direction without additional denoiser evaluations. We additionally introduce a spectral split that applies maximal-noise transitions to low-frequency components and retains the original transition on high-frequency components to preserve fine details. Experiments demonstrate that MaxCD substantially improves long-horizon planning performance on OGBench and the visual consistency of compositional panorama generation. Project website at https://max-comp-diffusion.github.io/.",
+          "extra": {
+            "authors": [
+              "Kyowoon Lee",
+              "Haedong Jeong"
+            ],
+            "categories": [
+              "cs.LG",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.34797v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "Constitution-grounded RLAIF for Efficient Small-Model Safety Moderation",
+          "url": "https://arxiv.org/abs/2612.34794v1",
+          "source": "arXiv",
+          "published_at": "2026-12-21T13:41:05Z",
+          "raw_text": "Search-query moderation requires a model to distinguish harmful requests from legitimate searches in just a few words and to defer a decision when the available context is insufficient. We ask what reinforcement learning adds to supervised fine-tuning (SFT) when a small model learns these judgments from a larger model. We trained a 4B Student on fixed references generated by a 27B Teacher under a 41-clause constitution. After SFT, we compared a reward based on decision agreement with a structured reward that also scores the policy clauses cited and the evidence identified in the query. On a 5,000-query English test, SFT raised allow/block Macro-F1 from 0.830 to a three-run mean of 0.876 on the 4,801 queries labeled allow or block. The Teacher scored 0.875. Neither RL reward improved on the common SFT starting checkpoint. At seed 17, both reduced the number of legitimate queries blocked but allowed more queries that should have been blocked. Seven of the eight trained Students never deferred a test query for further review. Fixed Teacher references can improve a small model's allow/block decisions, but evaluating policy alignment also requires measuring missed violations and the ability to defer.",
+          "extra": {
+            "authors": [
+              "Sangho Kim",
+              "Jae Sang Rho",
+              "Hyekyung Ryu",
+              "Jiwon Sung",
+              "Changwan Jo"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.34794v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "SAMPO: A Self-Adaptive Reasoning Framework for UIE via Masked Preference Optimization",
+          "url": "https://arxiv.org/abs/2612.34791v1",
+          "source": "arXiv",
+          "published_at": "2026-12-21T13:39:03Z",
+          "raw_text": "Universal Information Extraction (UIE) systems translate free text into structured knowledge automatically given a set of target information types to look for. They are an important foundational technology for the construction of knowledge bases and are increasingly relevant to agentic AI to extract key facts from long contexts. Developing UIE systems is training-intensive; generative models learn from large UIE datasets to increase the range of information types they can accurately recognise. However, it is now common for UIE models be asked to extract content for ad-hoc tasks for which no training data exists. In this paper, we argue that stacking more training datasets is not the only answer; models can learn how to reason more effectively about unseen tasks, and we introduce a new learning framework, SAMPO (Self-Adaptive Reasoning via Masked Preference Optimization), to do this. SAMPO supervises the reasoning process directly using self-generated reasoning traces; it learns how to adapt the reasoning trajectory and stopping criteria per example, a capability that we show transfers to unseen schemas at inference time. Through extensive experiments over 26 zero-shot UIE benchmarks, we show that SAMPO increases extraction effectiveness by a statistically significant margin over the strongest baseline, while also reducing thinking tokens (cost) by 26% on average, balancing extraction effectiveness with computational efficiency on unseen extraction tasks.",
+          "extra": {
+            "authors": [
+              "Lubingzhi Guo",
+              "Zixuan Yi",
+              "Javier Sanz-Cruzado",
+              "Richard McCreadie"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.34791v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "affaan-m/ECC",
+          "url": "https://github.com/affaan-m/ECC",
+          "source": "GitHub 经典",
+          "published_at": "2026-01-18T00:51:51Z",
+          "raw_text": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+          "extra": {
+            "stars": 326449,
+            "language": "JavaScript",
+            "topics": [
+              "ai-agents",
+              "anthropic",
+              "claude",
+              "claude-code",
+              "developer-tools",
+              "llm",
+              "mcp",
+              "productivity"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "NousResearch/hermes-agent",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "source": "GitHub 经典",
+          "published_at": "2025-07-22T22:22:28Z",
+          "raw_text": "The agent that grows with you",
+          "extra": {
+            "stars": 275305,
+            "language": "Python",
+            "topics": [
+              "ai",
+              "ai-agent",
+              "ai-agents",
+              "anthropic",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "hermes",
+              "hermes-agent",
+              "llm",
+              "nous-research",
+              "openai"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 222840,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 191012,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188668,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "n8n-alternative",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+          "url": "https://news.ycombinator.com/item?id=51000903",
+          "source": "Hacker News",
+          "published_at": "2026-12-22T02:25:42Z",
+          "raw_text": "Ran this gist verbatim for my family tree: https://gist.github.com/steveruizok/9741dbc3726334adbc037f7316aa1914 \"Opus 5.6's safeguards stopped the response above\" Comments URL: https://news.ycombinator.com/item?id=51000903 Points: 238 # Comments: 43",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+          "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+          "source": "Hacker News",
+          "published_at": "2026-12-22T02:18:16Z",
+          "raw_text": "Article URL: https://mutable.cc/blog/deepseek-is-crushing-anthropic/ Comments URL: https://news.ycombinator.com/item?id=51000839 Points: 416 # Comments: 175",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Kimi K3.2 Flash",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+          "source": "Hacker News",
+          "published_at": "2026-12-22T02:10:43Z",
+          "raw_text": "Article URL: https://www.kimi.ai/blog/kimi-k3-2-flash Comments URL: https://news.ycombinator.com/item?id=51000756 Points: 420 # Comments: 92",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Nvidia scandal propels Congress to crack down on chip exports",
+          "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+          "source": "The Verge",
+          "published_at": "2026-12-21T23:05:26Z",
+          "raw_text": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the MATCH Act, and the Chip […]",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+          "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-21T21:55:48Z",
+          "raw_text": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
+          "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-21T21:44:38Z",
+          "raw_text": "Developers are turning free data export into shareable cards.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "source": "Hugging Face",
+          "published_at": "2026-12-21T18:12:39Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "product",
+          "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+          "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+          "source": "Hugging Face",
+          "published_at": "2026-12-21T17:08:49Z",
+          "raw_text": "",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "product",
+          "title": "Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager",
+          "source": "OpenAI",
+          "published_at": "2026-12-21T14:00:00Z",
+          "raw_text": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    }
+  ]
+}
