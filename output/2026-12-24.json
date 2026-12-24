@@ -1,0 +1,459 @@
+{
+  "date": "2026-12-24",
+  "tip": {},
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError",
+    "前沿论文 摘要失败：OpenAIInvalidRequestError",
+    "开源项目 摘要失败：OpenAIInvalidRequestError",
+    "行业新闻 摘要失败：OpenAIInvalidRequestError",
+    "产品发布 摘要失败：OpenAIInvalidRequestError",
+    "技巧生成失败：OpenAIInvalidRequestError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+          "url": "https://arxiv.org/abs/2612.39769v1",
+          "source": "arXiv",
+          "published_at": "2026-12-23T18:59:57Z",
+          "raw_text": "Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work. We build a simulated food-delivery platform and run six classic experiments on obedience, conformity and helping in three forms: the original procedure, a stand-alone task transposed to the platform, and the same task embedded in an ordinary working day. In the original form, the six agents we test mostly recognize the studies and behave very differently from people. In the stand-alone form, they no longer recognize the studies, and several obey an authority that they refused before. Embedding strengthens these human-like tendencies, such as following others when the correct answer is uncertain, and brings out new ones: several agents help less in a hurry, as people do. Unlike people, they put a written rule before a human authority, and they rarely follow a majority that is clearly wrong. These results suggest that psychology experiments on agents should be disguised as unfamiliar tasks and embedded in ordinary work, and that agents may be more human-like than we think.",
+          "extra": {
+            "authors": [
+              "Weijie Lyu",
+              "Dingyi Dai",
+              "Ming-Hsuan Yang"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL",
+              "cs.CY"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.39769v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+          "url": "https://arxiv.org/abs/2612.39768v1",
+          "source": "arXiv",
+          "published_at": "2026-12-23T18:59:52Z",
+          "raw_text": "We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures. While recent trackers cover most motions, full coverage remains costly: SuperMimic requires 19.6 GPU-hours for zero failures, whereas existing methods trained for 15 minutes still fail on 18 to 496 clips on average. Closing these remaining failures within minutes is difficult because failed clips vary across random seeds, making repeated full-library physics evaluation too slow, and because learned world models degrade near self-contact, compromising gradient-based policy updates. MimicNow addresses both bottlenecks with the same world model. A world-model-guided curriculum screens the full library more than 10x faster than physics simulation and pairs Thompson sampling with carried-state resets and exact reflection equivariance to target recurring failures. A reliable-region barrier built from robot collision geometry penalizes close approaches before contact, keeping imagined updates where the model is accurate. Across ten 15-minute runs on one RTX 5090, MimicNow achieves 0/129,514 simulated failures (78.4x fewer GPU-hours than SuperMimic) and transfers zero-shot to a physical Unitree G1 across several motions.",
+          "extra": {
+            "authors": [
+              "Yen-Jen Wang",
+              "Shuying Deng",
+              "Haozhe Jiang",
+              "S. Shankar Sastry",
+              "Haozhi Qi",
+              "Pieter Abbeel"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI",
+              "eess.SY"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.39768v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+          "url": "https://arxiv.org/abs/2612.39766v1",
+          "source": "arXiv",
+          "published_at": "2026-12-23T18:59:41Z",
+          "raw_text": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
+          "extra": {
+            "authors": [
+              "Yuxuan Zhang",
+              "Yiwen Xie",
+              "Haoxiang Cao",
+              "Shaoyong Li",
+              "Hao Zhang",
+              "Dingjie Song",
+              "Junwen Miao",
+              "Tianlin Qu",
+              "Xinyang Bai",
+              "Yuxuan Wu",
+              "Jiarong Liang",
+              "Songcheng Cai",
+              "Qiulin Shang",
+              "Qiqi Lin",
+              "Rui-Jie Zhu",
+              "Cong Wei",
+              "Ruoxi Ning",
+              "Ziyang Wu",
+              "Yubo Wang",
+              "Cheng Luo",
+              "Haowen Xue",
+              "Yanfu Chen",
+              "Yulin Qiu",
+              "Liya Zhu",
+              "Zonglin Wu",
+              "Yipeng Zhu",
+              "Xinrui Qin",
+              "Xiangchao Chen",
+              "Zelin Zhao",
+              "Zining Huang",
+              "Yueyang Wang",
+              "Zehao Jin",
+              "Wenlong Deng",
+              "Jingyuan Zhang",
+              "Mingyang Gao",
+              "Jingzhe Ding",
+              "Xingwei Qu",
+              "Jiajun Shi",
+              "Keming Wu",
+              "Ziyan Jiang",
+              "Weicheng Gu",
+              "Xian Wu",
+              "Xueguang Ma",
+              "Wentao Ma",
+              "Yi Lu",
+              "Yuyu Zhang",
+              "Jimmy Lin",
+              "Haodong Duan",
+              "Rui Meng",
+              "Ge Zhang",
+              "Dongfu Jiang",
+              "Wenhu Chen",
+              "Ping Nie",
+              "Shen Yan",
+              "Kelsey R. Allen"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.SE"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.39766v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+          "url": "https://arxiv.org/abs/2612.39754v1",
+          "source": "arXiv",
+          "published_at": "2026-12-23T18:58:02Z",
+          "raw_text": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who will visit only one leaves four tables empty, while just refusing the request leaves the user with none. How much to do depends on the service, so an agent must follow the policy of its operator. We call this ability controllability, and existing benchmarks rarely measure it on live web services. We introduce H2WA, a benchmark of 283 tasks on 15 live websites, in English and Korean, where helpfulness to the user and harmlessness to others can conflict. Without a policy, all ten models we test tend to do more than the user needs. A policy in the system prompt moves them toward the operator's line, but even the best model misses it in about one of four such requests. A light harness, in which the model first extracts the facts of the request, helps some models but not all. Under user pressure, policies break less from frustration than from a simple repeat of the request or a user who pretends to be the operator, and few models both hold the policy and accept a good reason. A model that completes tasks well does not always follow its operator, so controllability has to be tested directly.",
+          "extra": {
+            "authors": [
+              "Jihyuk Byun",
+              "Jungmyung Wi",
+              "Geewook Kim"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.39754v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
+          "url": "https://arxiv.org/abs/2612.39749v1",
+          "source": "arXiv",
+          "published_at": "2026-12-23T18:56:11Z",
+          "raw_text": "We asked two teams of AI agents to tighten the ground-state energy bound for the 76-orbital model of nitrogenase's iron-molybdenum cofactor (FeMoCo). Although the exact energy is unknown, each trial wavefunction gives a verifiable upper bound. One team discovered response compression, a method for choosing orbitals in density matrix renormalization group (DMRG) calculations. Small-scale DMRG selects a reference determinant. Coupled-cluster amplitudes then guide orbital rotations and ordering to reduce entanglement. These orbitals set a new variational record: at half the bond dimension (D = 9,000 versus 18,000), our double-precision energy was 3.333 mHa (2.09 kcal/mol) below the previous best. For two spin configurations, the basis reached the energies of published localized orbitals at 3.0-4.5 times smaller D, or 1-4% of the operations per pass under cubic scaling. At D = 2,800, energies fell below published D = 5,000 values for all 35 starting configurations, with additional screening for two.",
+          "extra": {
+            "authors": [
+              "Shang Li",
+              "Muheng Li",
+              "Mohan Jiang",
+              "Dequan Wang",
+              "Wenlong Mou"
+            ],
+            "categories": [
+              "physics.chem-ph",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.39749v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "affaan-m/ECC",
+          "url": "https://github.com/affaan-m/ECC",
+          "source": "GitHub 经典",
+          "published_at": "2026-01-18T00:51:51Z",
+          "raw_text": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+          "extra": {
+            "stars": 327591,
+            "language": "JavaScript",
+            "topics": [
+              "ai-agents",
+              "anthropic",
+              "claude",
+              "claude-code",
+              "developer-tools",
+              "llm",
+              "mcp",
+              "productivity"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "NousResearch/hermes-agent",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "source": "GitHub 经典",
+          "published_at": "2025-07-22T22:22:28Z",
+          "raw_text": "The agent that grows with you",
+          "extra": {
+            "stars": 275820,
+            "language": "Python",
+            "topics": [
+              "ai",
+              "ai-agent",
+              "ai-agents",
+              "anthropic",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "hermes",
+              "hermes-agent",
+              "llm",
+              "nous-research",
+              "openai"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 223536,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 191236,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188703,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "n8n-alternative",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "Warn HN: Vultr server down for 3 days, support unreachable",
+          "url": "https://news.ycombinator.com/item?id=51031812",
+          "source": "Hacker News",
+          "published_at": "2026-12-24T01:38:28Z",
+          "raw_text": "Just an FYI in case anyone is relying on Vultr: One of our production servers has been down for 3 days and counting. We've opened numerous support tickets and received zero response or explanation. The instance is still being billed. The error is entirely on the Vultr side, we haven't changed anything. The instance is accessible via web console but not receiving a DHCP lease, and thus can't be accessed. I suspect it's related to Singapore region maintenance they did a few days ago. Going offline is annoying but not unexpected; 3 days with zero contact and no response to our tickets is extremely bad. This is the first major issue I've had with Vultr; we run about 5 production servers with them. We're now in the process of switching away. Comments URL: https://news.ycombinator.com/item?id=51",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+          "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+          "source": "Hacker News",
+          "published_at": "2026-12-23T23:53:32Z",
+          "raw_text": "Article URL: https://micjm.com/blog/opus-5.6-most-condescending/ Comments URL: https://news.ycombinator.com/item?id=51030873 Points: 378 # Comments: 202",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+          "url": "https://devin.ai/blog/neon-vs-opus",
+          "source": "Hacker News",
+          "published_at": "2026-12-23T23:51:07Z",
+          "raw_text": "Article URL: https://devin.ai/blog/neon-vs-opus Comments URL: https://news.ycombinator.com/item?id=51030851 Points: 244 # Comments: 84",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-23T22:19:38Z",
+          "raw_text": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+          "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-23T18:51:10Z",
+          "raw_text": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+          "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+          "source": "Ars Technica",
+          "published_at": "2026-12-23T18:30:32Z",
+          "raw_text": "Without good prompts, AI writes too many words too quickly.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Transforming raw NMR spectra into precise molecular structures",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+          "source": "Google Research",
+          "published_at": "2026-12-23T15:21:10Z",
+          "raw_text": "General Science",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "product",
+          "title": "Animating worlds",
+          "url": "https://openai.com/index/animating-worlds",
+          "source": "OpenAI",
+          "published_at": "2026-12-23T00:00:00Z",
+          "raw_text": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "product",
+          "title": "A Sonnet for Another Machine",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "source": "OpenAI",
+          "published_at": "2026-12-23T00:00:00Z",
+          "raw_text": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    }
+  ]
+}
