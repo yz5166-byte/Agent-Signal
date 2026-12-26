@@ -1,0 +1,502 @@
+{
+  "date": "2026-12-26",
+  "tip": {},
+  "errors": [
+    "VentureBeat 抓取失败：HTTPStatusError",
+    "前沿论文 摘要失败：OpenAIInvalidRequestError",
+    "开源项目 摘要失败：OpenAIInvalidRequestError",
+    "行业新闻 摘要失败：OpenAIInvalidRequestError",
+    "产品发布 摘要失败：OpenAIInvalidRequestError",
+    "技巧生成失败：OpenAIInvalidRequestError"
+  ],
+  "sections": [
+    {
+      "key": "paper",
+      "name": "前沿论文",
+      "items": [
+        {
+          "section": "paper",
+          "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+          "url": "https://arxiv.org/abs/2612.41455v1",
+          "source": "arXiv",
+          "published_at": "2026-12-24T18:59:54Z",
+          "raw_text": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchronizes the changes across the stored latent history. The updated memory then guides subsequent generations through the model's existing autoregressive retrieval mechanism, allowing edits to persist across camera motion and revisits. Without requiring additional training or architectural modifications, WorldShop supports object replacement, insertion, removal, and restyling guided by text or reference images. Experiments demonstrate substantial improvements over existing baselines, achieving 97.0% local and 99.0% global edit success, compared with 80.0% and 38.0% for the strongest baseline, respectively.",
+          "extra": {
+            "authors": [
+              "Kiymet Akdemir",
+              "Yusuf Dalva",
+              "Pinar Yanardag"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.41455v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+          "url": "https://arxiv.org/abs/2612.41454v1",
+          "source": "arXiv",
+          "published_at": "2026-12-24T18:59:52Z",
+          "raw_text": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
+          "extra": {
+            "authors": [
+              "Ying Wu",
+              "Boxuan Dong",
+              "Heshuai Li",
+              "Xuanchen Liu",
+              "Yuanhao Guo",
+              "Junyi Hu",
+              "Weijia Wu",
+              "Zhenxiong Tan",
+              "Weihao Yu"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI",
+              "cs.CV"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.41454v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+          "url": "https://arxiv.org/abs/2612.41450v1",
+          "source": "arXiv",
+          "published_at": "2026-12-24T18:59:37Z",
+          "raw_text": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+          "extra": {
+            "authors": [
+              "Yuxuan Zhang",
+              "Haoxiang Cao",
+              "Weicheng Gu",
+              "Weichu Xie",
+              "Hao Zhang",
+              "Yiwen Xie",
+              "Zhishang Xiang",
+              "Junwen Miao",
+              "Dingjie Song",
+              "Zining Huang",
+              "Liya Zhu",
+              "Jiarong Liang",
+              "Cong Wei",
+              "Rui-Jie Zhu",
+              "Ruoxi Ning",
+              "Haohang Huang",
+              "Xuan Lu",
+              "Wenlong Deng",
+              "Jingzhe Ding",
+              "Yifu Luo",
+              "Zehao Jin",
+              "Zelin Zhao",
+              "Hao Yu",
+              "Shukai Liu",
+              "Siwei Wu",
+              "Zhiheng Lyu",
+              "Jiajun Shi",
+              "Yu Wang",
+              "Yueyang Wang",
+              "Yuxuan Wu",
+              "Jingyuan Zhang",
+              "Han Zhou",
+              "Penghui Du",
+              "Xingwei Qu",
+              "Haodong Duan",
+              "Ziyang Wu",
+              "Cheng Luo",
+              "Jun Feng",
+              "Yuyu Zhang",
+              "Mohan Zhang",
+              "Xiaoyu Shen",
+              "Yaxin Du",
+              "Chengyi Yang",
+              "Zhiling Yan",
+              "Yuwen Li",
+              "Haotian Luo",
+              "Xian Wu",
+              "Jiajun Wu",
+              "Shaoyong Li",
+              "Yipeng Zhu",
+              "Zhengkang Guo",
+              "Tuney Zheng",
+              "Jian Yang",
+              "Yuhao Wu",
+              "Chenghua Lin",
+              "Ge Zhang",
+              "Dongfu Jiang",
+              "Ping Nie",
+              "Rui Meng",
+              "Wenhu Chen",
+              "Shen Yan",
+              "Kelsey R. Allen"
+            ],
+            "categories": [
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.41450v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "Strongly Language-Centric Causal World Models",
+          "url": "https://arxiv.org/abs/2612.41447v1",
+          "source": "arXiv",
+          "published_at": "2026-12-24T18:59:21Z",
+          "raw_text": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely the language model and video generator work together. Arguing that language is a more effective way than pixels for a world model to handle cause and effect, we push language centricity along both dimensions: every few frames, a language model generates the next dense state, a fine-grained description that tries to capture as much as possible, and a flow-matching video generator acts only as a renderer for whatever the text leaves out. The two share attention over the interleaved history and are trained jointly, narrowing the information gap between text and video. We evaluate on the two central challenges of world models, rollout stability (drifting) and memory, and find that this strongly language-centric design greatly improves both.",
+          "extra": {
+            "authors": [
+              "Shengqu Cai",
+              "Jiuhai Chen",
+              "Zhiyang Xu",
+              "Hansheng Chen",
+              "Boyang Deng",
+              "Ceyuan Yang",
+              "Zhengzhong Liu",
+              "Lvmin Zhang",
+              "Maneesh Agrawala",
+              "Leonidas Guibas",
+              "Gordon Wetzstein"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.41447v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "paper",
+          "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+          "url": "https://arxiv.org/abs/2612.41437v1",
+          "source": "arXiv",
+          "published_at": "2026-12-24T18:58:11Z",
+          "raw_text": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can improve generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five physics engines, and ten robot embodiments. To support learning at this scale, RUA-Harness enables cross-embodiment exploration through 3D geometric perception, action chunking, and a shared coordinate frame; RUA-Infra balances asynchronous rollouts despite a 20x episode-duration skew; and DAGPO (Decoupled Asynchronous Group Policy Optimization) pairs asynchronous optimization with a progressive frontier curriculum. Our central finding is that simulator diversity changes how physical generalization scales with experience. At a fixed update budget, training on more simulators improves sample efficiency and transfer. As interaction scales, uniform training in fixed domains plateaus, whereas pairing broader simulator and task coverage with frontier sampling sustains gains across unseen perturbations, simulators, and embodiments. Across LIBERO, LIBERO-PRO, RoboLab-120, and RoboTwin 2.0, RUA-R1 reaches 80.0% average success (+60.1 percentage points over Qwen3.8-27B), achieving 89.0% on LIBERO and 88.3% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 transfers zero-shot to four single- and dual-arm physical robot platforms, matching GPT-6 Astra in paired trials with up to a 3.1x end-to-end speedup.",
+          "extra": {
+            "authors": [
+              "Zhexuan Xu",
+              "Yuchen Yan",
+              "Zuojun Li",
+              "Ke Cheng",
+              "Changwei Peng",
+              "Hao Lin",
+              "Chunyang Zhu",
+              "Zhen Guo",
+              "Zhanpeng Huang",
+              "Ranwen Jia",
+              "Caizimu Shen",
+              "Jialin Zhang",
+              "Xu Fu",
+              "Lei Ke",
+              "Zhijun Chen",
+              "Yanghao Li",
+              "Wenhao Tang",
+              "Wenbo Li",
+              "Yinuo Chen",
+              "Qi Yao",
+              "Ke Yang",
+              "Weiyang Wang",
+              "Shengbang Liu",
+              "Yufan Chen",
+              "Haoyang Yu",
+              "Tianlin Li",
+              "Quanlu Zhang",
+              "Boxun Li",
+              "Feng Gao",
+              "Chao Yu",
+              "Yu Wang"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2612.41437v1"
+          },
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "repo",
+      "name": "开源项目",
+      "items": [
+        {
+          "section": "repo",
+          "title": "affaan-m/ECC",
+          "url": "https://github.com/affaan-m/ECC",
+          "source": "GitHub 经典",
+          "published_at": "2026-01-18T00:51:51Z",
+          "raw_text": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+          "extra": {
+            "stars": 329115,
+            "language": "JavaScript",
+            "topics": [
+              "ai-agents",
+              "anthropic",
+              "claude",
+              "claude-code",
+              "developer-tools",
+              "llm",
+              "mcp",
+              "productivity"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "NousResearch/hermes-agent",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "source": "GitHub 经典",
+          "published_at": "2025-07-22T22:22:28Z",
+          "raw_text": "The agent that grows with you",
+          "extra": {
+            "stars": 276293,
+            "language": "Python",
+            "topics": [
+              "ai",
+              "ai-agent",
+              "ai-agents",
+              "anthropic",
+              "chatgpt",
+              "claude",
+              "claude-code",
+              "codex",
+              "hermes",
+              "hermes-agent",
+              "llm",
+              "nous-research",
+              "openai"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "GitHub 经典",
+          "published_at": "2024-04-15T21:02:29Z",
+          "raw_text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "extra": {
+            "stars": 224075,
+            "language": "TypeScript",
+            "topics": [
+              "ai",
+              "ai-agents",
+              "ai-crawler",
+              "ai-scraping",
+              "ai-search",
+              "crawler",
+              "data-extraction",
+              "html-to-markdown",
+              "llm",
+              "markdown",
+              "scraper",
+              "scraping",
+              "web-crawler",
+              "web-data",
+              "web-data-extraction",
+              "web-scraper",
+              "web-scraping",
+              "web-search",
+              "webscraping"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "source": "GitHub 经典",
+          "published_at": "2023-06-26T19:39:32Z",
+          "raw_text": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "extra": {
+            "stars": 191433,
+            "language": "Go",
+            "topics": [
+              "deepseek",
+              "gemma",
+              "glm",
+              "go",
+              "golang",
+              "gpt-oss",
+              "llama",
+              "llm",
+              "llms",
+              "minimax",
+              "mistral",
+              "muse",
+              "ollama",
+              "qwen"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "repo",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "source": "GitHub 经典",
+          "published_at": "2023-03-16T09:21:07Z",
+          "raw_text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "extra": {
+            "stars": 188731,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "agentic-workflow",
+              "agents",
+              "ai",
+              "ai-agent-builder",
+              "ai-agents",
+              "artificial-intelligence",
+              "automation",
+              "autonomous-agents",
+              "claude",
+              "gpt",
+              "llm",
+              "mcp",
+              "mcp-client",
+              "n8n-alternative",
+              "no-code",
+              "openai",
+              "python",
+              "self-hosted",
+              "workflow-automation"
+            ]
+          },
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "name": "行业新闻",
+      "items": [
+        {
+          "section": "news",
+          "title": "2026 was the year AI pace-quitting became a thing",
+          "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-25T23:25:29Z",
+          "raw_text": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Evil Attractor States in LLMs",
+          "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+          "source": "Hacker News",
+          "published_at": "2026-12-25T23:17:07Z",
+          "raw_text": "Article URL: https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms Comments URL: https://news.ycombinator.com/item?id=51054983 Points: 161 # Comments: 102",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "End of an Era",
+          "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
+          "source": "Hacker News",
+          "published_at": "2026-12-25T21:29:57Z",
+          "raw_text": "Article URL: https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era Comments URL: https://news.ycombinator.com/item?id=51054158 Points: 221 # Comments: 206",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+          "url": "https://github.com/daedlock/hyperbox",
+          "source": "Hacker News",
+          "published_at": "2026-12-25T20:26:59Z",
+          "raw_text": "Article URL: https://github.com/daedlock/hyperbox Comments URL: https://news.ycombinator.com/item?id=51053511 Points: 152 # Comments: 80",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "Jensen Huang and the dark side of the founder myth",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+          "source": "The Verge",
+          "published_at": "2026-12-25T12:00:00Z",
+          "raw_text": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "news",
+          "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+          "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+          "source": "TechCrunch",
+          "published_at": "2026-12-24T22:32:42Z",
+          "raw_text": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "name": "产品发布",
+      "items": [
+        {
+          "section": "product",
+          "title": "Transforming raw NMR spectra into precise molecular structures",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+          "source": "Google Research",
+          "published_at": "2026-12-23T15:21:10Z",
+          "raw_text": "General Science",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "product",
+          "title": "Animating worlds",
+          "url": "https://openai.com/index/animating-worlds",
+          "source": "OpenAI",
+          "published_at": "2026-12-23T00:00:00Z",
+          "raw_text": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        },
+        {
+          "section": "product",
+          "title": "A Sonnet for Another Machine",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "source": "OpenAI",
+          "published_at": "2026-12-23T00:00:00Z",
+          "raw_text": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+          "extra": {},
+          "score": 0.0,
+          "summary": ""
+        }
+      ]
+    }
+  ]
+}
